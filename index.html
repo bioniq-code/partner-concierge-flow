@@ -111,8 +111,8 @@
   .pay-row .pic{width:38px;height:38px;border-radius:10px;flex:0 0 38px;display:flex;align-items:center;justify-content:center;color:#fff}
   .pay-row .pic svg{width:20px;height:20px}
   .pay-row .pic.card{background:var(--blue)}
-  .pay-row .pic.fast{background:var(--blue-l)}
-  .pay-row .pic.part{background:#7a8b94}
+  .pay-row .pic.ya{background:#111;color:#FC3F1D;font-weight:800;font-size:17px}
+  .pay-row .pic.split{background:#5C4EE5;color:#fff;font-weight:800;font-size:17px}
   .pay-row .pm{flex:1;min-width:0}
   .pay-row .pm b{font-size:13px;font-weight:600;display:block}
   .pay-row .pm span{font-size:11px;color:var(--muted)}
@@ -279,6 +279,27 @@
   .ctrl.next{width:56px;height:56px;background:var(--grad);color:#fff;border:none;box-shadow:0 12px 26px rgba(16,152,212,.34)}
   .caption{margin-top:14px;font-size:12.5px;color:var(--muted);text-align:center;max-width:360px;line-height:1.5;min-height:20px}
 
+  /* flow-diagram explainer (booking via concierge) */
+  .explain{width:100%;max-width:900px;margin-top:34px;background:#fff;border:1px solid var(--line);border-radius:20px;padding:22px 24px;box-shadow:0 6px 22px rgba(5,19,26,.05)}
+  .explain h2{font-size:16px;font-weight:600;margin-bottom:5px}
+  .explain .exsub{font-size:12px;color:var(--muted);line-height:1.5;margin-bottom:20px}
+  .flow{margin-bottom:20px}
+  .flow:last-child{margin-bottom:0}
+  .flow-title{display:inline-flex;align-items:center;gap:8px;font-size:12.5px;font-weight:700;margin-bottom:11px}
+  .flow-title .fd{width:9px;height:9px;border-radius:50%;flex:0 0 9px}
+  .flow-row{display:flex;align-items:stretch;flex-wrap:wrap;gap:7px}
+  .fbox{flex:1 1 140px;min-width:130px;background:#F5FAFD;border:1px solid #e4eef4;border-radius:12px;padding:10px 12px;font-size:11px;line-height:1.35;display:flex;align-items:center;gap:8px}
+  .fbox .fn{flex:0 0 18px;width:18px;height:18px;border-radius:50%;background:#fff;color:var(--blue);font-size:9.5px;font-weight:700;display:flex;align-items:center;justify-content:center;border:1px solid #d7e6ee}
+  .fbox.accent{background:var(--bg);border-color:#cfe6f2;font-weight:600}
+  .fbox.who{background:#EEF6FB;border-color:#d7e6ee;font-weight:600}
+  .farr{display:flex;align-items:center;color:var(--blue);flex:0 0 auto;font-size:15px}
+  .farr svg{width:17px;height:17px}
+  .fbranch{flex:2 1 260px;display:flex;flex-direction:column;gap:7px;min-width:220px}
+  .fvar{display:flex;align-items:stretch;gap:7px}
+  .fvtag{flex:0 0 62px;display:flex;align-items:center;justify-content:center;font-size:9.5px;font-weight:700;color:#fff;border-radius:9px;padding:2px 4px;text-align:center;line-height:1.2}
+  .fvtag.a{background:var(--blue)} .fvtag.b{background:#7a8b94}
+  .explain .exnote{font-size:11px;color:var(--muted-l);margin-top:16px;line-height:1.5;border-top:1px solid #eef3f6;padding-top:14px}
+
   @media (max-width:980px){
     .wrap{flex-direction:column;gap:18px}
     .side{width:auto;flex:none;max-width:440px;text-align:center}
@@ -353,8 +374,8 @@
           <div class="order-item"><b>Женское здоровье</b><span class="pr">5 990 ₽</span></div>
           <div class="sect-h">Оплата</div>
           <div class="pay-row on"><div class="pic card"><svg><use href="#i-card"/></svg></div><div class="pm"><b>Банковская карта</b><span>Платите привычной картой</span></div><div class="radio"></div></div>
-          <div class="pay-row"><div class="pic fast"><svg><use href="#i-bolt"/></svg></div><div class="pm"><b>Быстрая оплата</b><span>Оплата в один клик</span></div><div class="radio"></div></div>
-          <div class="pay-row"><div class="pic part"><svg><use href="#i-split"/></svg></div><div class="pm"><b>Оплата частями</b><span>На 2–6 месяцев</span></div><div class="radio"></div></div>
+          <div class="pay-row"><div class="pic ya">Я</div><div class="pm"><b>Яндекс Пэй</b><span>Оплата в один клик</span></div><div class="radio"></div></div>
+          <div class="pay-row"><div class="pic split">С</div><div class="pm"><b>Яндекс Сплит</b><span>Оплата частями на 2–6 месяцев</span></div><div class="radio"></div></div>
           <div class="sect-h" style="margin-top:12px">Итого</div>
           <div class="promo"><span class="ph">Промокод</span><span class="ap">Применить</span></div>
           <div class="order-list">
@@ -388,7 +409,6 @@
           <h2>Следующий шаг —<br>сдача крови</h2>
           <p>Сдать можно в лаборатории рядом с домом в удобное для себя время</p>
           <button class="btn" onclick="next()">Записаться на сдачу крови</button>
-          <div class="bottom" style="margin-top:16px;padding:0"><div class="hint">Не хотите заполнять сами? Консьерж партнёра оформит заявку за вас — шаг 6</div></div>
         </div>
       </div>
 
@@ -466,7 +486,6 @@
         <div class="body">
           <div class="lk-hi">Добро пожаловать, <span>Никита</span></div>
           <div class="lk-chip">#28 Женское здоровье ▾</div>
-          <div class="points"><div class="pi"><svg><use href="#i-gift"/></svg></div><div><b>У вас 0 баллов</b><span>Оплачивайте до 30% заказа баллами</span></div></div>
           <div class="lk-card">
             <span class="st-flag red"><svg><use href="#i-clock"/></svg>Ожидает подтверждения</span>
             <div class="h">Запись на сдачу крови</div>
@@ -746,6 +765,38 @@
 <div class="caption" id="caption"></div>
 </div><!-- /phone-col -->
 </div><!-- /wrap -->
+
+<section class="explain">
+  <h2>Как проходит запись через консьержа</h2>
+  <p class="exsub">Альтернатива форме на сайте: клиент всё делает в чате, а офисы и слоты подбираем мы. Схема для понимания коллегам.</p>
+
+  <div class="flow">
+    <div class="flow-title"><span class="fd" style="background:#63BCE3"></span>Сдача крови</div>
+    <div class="flow-row">
+      <div class="fbox who"><span class="fn">1</span>Клиент пишет консьержу партнёра</div>
+      <span class="farr"><svg><use href="#i-arrow"/></svg></span>
+      <div class="fbox"><span class="fn">2</span>Консьерж по нашей ссылке смотрит доступные медофисы</div>
+      <span class="farr"><svg><use href="#i-arrow"/></svg></span>
+      <div class="fbox"><span class="fn">3</span>Консьерж пишет нашему клиентскому менеджеру: кто, куда, когда, по какому чекапу</div>
+      <span class="farr"><svg><use href="#i-arrow"/></svg></span>
+      <div class="fbox accent"><span class="fn">4</span>Менеджер оформляет заявку, клиент получает подтверждение</div>
+    </div>
+  </div>
+
+  <div class="flow">
+    <div class="flow-title"><span class="fd" style="background:#F5A623"></span>Консультация врача</div>
+    <div class="flow-row">
+      <div class="fbox who" style="flex:0 1 160px"><span class="fn">1</span>Клиент хочет записаться к врачу</div>
+      <span class="farr"><svg><use href="#i-arrow"/></svg></span>
+      <div class="fbranch">
+        <div class="fvar"><span class="fvtag a">Вариант&nbsp;1</span><div class="fbox">По нашей ссылке видны все свободные слоты — запись напрямую</div></div>
+        <div class="fvar"><span class="fvtag b">Вариант&nbsp;2</span><div class="fbox">Консьерж пишет менеджеру (кто, куда, когда) → менеджер записывает → передаёт инфо консьержу → консьерж передаёт клиенту</div></div>
+      </div>
+    </div>
+  </div>
+
+  <p class="exnote">В обоих случаях клиент общается только с консьержем партнёра. Мы отдаём консьержу либо ссылку (медофисы или слоты видны сразу), либо принимаем заявку через нашего клиентского менеджера и возвращаем результат в чат.</p>
+</section>
 
 <script>
   var SCREENS = [
