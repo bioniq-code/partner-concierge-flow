@@ -714,8 +714,25 @@
           <div class="cap-h mt">Формат консультации</div>
           <div class="fmt-row on">Телефонный звонок<span class="radio"></span></div>
           <div class="fmt-row">Видеозвонок<span class="radio"></span></div>
-          <div class="bottom"><button class="btn" onclick="next()">Записаться</button></div>
+          <div class="bottom"><button class="btn" onclick="go(17)">Записаться</button></div>
         </div>
+      </div>
+
+      <!-- 16-alt. Consultation via concierge (alternative branch) -->
+      <div class="screen">
+        <div class="statusbar"><span>9:41</span><span class="ic"><svg><use href="#i-sig"/></svg><svg><use href="#i-wifi"/></svg><svg><use href="#i-batt"/></svg></span></div>
+        <div class="chat-head">
+          <div class="ava"><svg><use href="#i-user"/></svg></div>
+          <div class="nm"><b>Консьерж партнёра</b><span>на связи</span></div>
+        </div>
+        <div class="chat">
+          <div class="daydiv">Альтернатива записи на сайте</div>
+          <div class="bubble out">Запишите меня к врачу, не хочу выбирать слот сам<span class="tm">9:41</span></div>
+          <div class="bubble in">Конечно, подберу слот и запишу вас. Подскажите удобные дату и время?<span class="tm">9:41</span></div>
+          <div class="bubble out">16 июля, ближе к обеду<span class="tm">9:42</span></div>
+          <div class="bubble in">Готово, записал на 16 июля, 10:00–11:00, телефонный звонок. Подтверждение появится в личном кабинете.<span class="tm">9:42</span></div>
+        </div>
+        <div class="composer"><div class="inp">Сообщение…</div><div class="snd"><svg><use href="#i-send"/></svg></div></div>
       </div>
 
       <!-- 17. Booking created -->
@@ -761,7 +778,7 @@
 </div>
 <div class="controls">
   <button class="ctrl" id="btnPrev" onclick="prev()" aria-label="Назад"><svg><use href="#i-arrow-l"/></svg></button>
-  <div class="stepnow">Шаг <b id="scrNum">1</b> из 18</div>
+  <div class="stepnow">Шаг <b id="scrNum">1</b> из 19</div>
   <button class="ctrl next" id="btnNext" onclick="next()" aria-label="Далее"><svg><use href="#i-arrow"/></svg></button>
 </div>
 <div class="caption" id="caption"></div>
@@ -823,6 +840,7 @@
     {stage:'Результаты', title:'Скрыть оптимальные', cap:'Фильтр «скрыть оптимальные» — только отклонения.'},
     {stage:'Консультация', title:'Предложение к врачу', cap:'В кабинете: предложение записаться к врачу по результатам.'},
     {stage:'Консультация', title:'Запись к врачу', cap:'Выбор даты, времени и формата консультации.'},
+    {stage:'Консультация', title:'Консультация через консьержа', cap:'Альтернатива форме: консьерж партнёра подбирает слот и записывает к врачу сам.', fork:'альтернативный флоу — без формы на сайте', alt:true},
     {stage:'Консультация', title:'Запись создана', cap:'Запись к врачу создана. Врач свяжется в назначенное время.'},
     {stage:'Консультация', title:'Консультация назначена', cap:'Карточка консультации в кабинете: «В процессе». Финал флоу.'}
   ];
