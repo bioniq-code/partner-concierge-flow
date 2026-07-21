@@ -9,37 +9,25 @@
 <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
   :root{
-    --blue:#1098D4;
-    --blue-l:#63BCE3;
-    --dark:#05131A;
-    --bg:#EDF8FC;
+    --blue:#1098D4; --blue-l:#63BCE3; --dark:#05131A; --bg:#EDF8FC;
     --grad:linear-gradient(135deg,#1098D4 0%,#63BCE3 100%);
-    --green:#27AE60;
-    --red:#E14C4C;
-    --orange:#F5A623;
-    --muted:#5d707a;
-    --muted-l:#8fa3ad;
-    --line:#E4EDF2;
+    --green:#27AE60; --red:#E14C4C; --orange:#F5A623;
+    --muted:#5d707a; --muted-l:#8fa3ad; --line:#E4EDF2;
     --font:"Montserrat",Arial,Helvetica,sans-serif;
   }
   *{margin:0;padding:0;box-sizing:border-box}
   html,body{height:100%}
-  body{
-    font-family:var(--font);color:var(--dark);
+  body{font-family:var(--font);color:var(--dark);
     background:radial-gradient(1200px 700px at 50% -10%,#EDF8FC 0%,#F7FBFD 45%,#fff 100%);
-    -webkit-font-smoothing:antialiased;
-    display:flex;flex-direction:column;align-items:center;
-    min-height:100%;padding:26px 16px 40px;
-  }
-  /* two-column layout: step list + phone */
-  .wrap{display:flex;align-items:center;justify-content:center;gap:46px;width:100%;max-width:1000px}
-  .side{width:294px;flex:0 0 294px}
+    -webkit-font-smoothing:antialiased;display:flex;flex-direction:column;align-items:center;min-height:100%;padding:26px 16px 40px}
+
+  /* layout: step list + phone */
+  .wrap{display:flex;align-items:center;justify-content:center;gap:46px;width:100%;max-width:1010px}
+  .side{width:300px;flex:0 0 300px}
   .phone-col{display:flex;flex-direction:column;align-items:center}
   .intro{margin-bottom:16px}
   .intro h1{font-size:21px;font-weight:600;line-height:1.25;margin-bottom:6px}
   .intro p{font-size:12px;line-height:1.5;color:var(--muted)}
-
-  /* step list */
   .steps{display:flex;flex-direction:column;gap:1px;max-height:600px;overflow-y:auto;padding-right:4px}
   .steps::-webkit-scrollbar{width:5px}
   .steps::-webkit-scrollbar-thumb{background:#dbe6ec;border-radius:3px}
@@ -54,7 +42,11 @@
   .step.active{background:#EDF8FC;color:var(--dark);font-weight:600}
   .step.active .n{background:var(--blue);color:#fff}
   .step.done .n{background:#cfe6f2;color:var(--blue)}
-  .stepnow{font-size:12px;font-weight:600;color:var(--muted);min-width:74px;text-align:center}
+  .step.alt{margin-left:14px;border-left:2px dashed #cfe0e8;border-radius:0 10px 10px 0;padding-left:12px}
+  .step.alt .n{background:#fff3e3;color:var(--orange)}
+  .step.alt.active{background:#FFF6EC}
+  .step.alt.active .n{background:var(--orange);color:#fff}
+  .stepnow{font-size:12px;font-weight:600;color:var(--muted);min-width:82px;text-align:center}
   .stepnow b{color:var(--dark)}
 
   /* phone */
@@ -63,51 +55,28 @@
   .notch{position:absolute;top:14px;left:50%;transform:translateX(-50%);width:104px;height:24px;border-radius:16px;background:#05131A;z-index:60}
   .track{display:flex;height:100%;transition:transform .48s cubic-bezier(.25,.7,.25,1)}
   .screen{width:100%;height:100%;flex:0 0 100%;display:flex;flex-direction:column;position:relative;overflow:hidden;background:#fff}
-
   .statusbar{height:46px;flex:0 0 46px;display:flex;align-items:flex-end;justify-content:space-between;padding:0 26px 3px;font-size:13px;font-weight:600;color:var(--dark);z-index:5}
   .statusbar .ic{display:flex;gap:5px;align-items:center}
   .statusbar .ic svg{height:12px;width:auto;color:var(--dark)}
-  .screen.dark-status .statusbar{color:#fff}
-  .screen.dark-status .statusbar .ic svg{color:#fff}
 
-  .body{padding:12px 18px 0;flex:1;display:flex;flex-direction:column;min-height:0;overflow-y:auto}
+  .body{padding:8px 18px 0;flex:1;display:flex;flex-direction:column;min-height:0;overflow-y:auto}
   .body::-webkit-scrollbar{width:0}
-  .body.center{justify-content:center;overflow:hidden}
-  .h1s{font-size:20px;font-weight:600;line-height:1.2;margin-bottom:12px}
-  .h2s{font-size:17px;font-weight:600;line-height:1.25;margin-bottom:3px}
-  .sub{font-size:12px;line-height:1.5;color:var(--muted);margin-bottom:12px}
-  .btn{background:var(--grad);color:#fff;border:none;border-radius:14px;height:50px;width:100%;display:flex;align-items:center;justify-content:center;gap:9px;font-size:14px;font-weight:600;font-family:var(--font);cursor:pointer;box-shadow:0 12px 26px rgba(16,152,212,.3)}
-  .btn svg{width:17px;height:17px}
-  .btn.ghost{background:#fff;color:var(--blue);border:1.5px solid var(--line);box-shadow:none}
-  .btn.dis{background:#dbe6ec;color:#fff;box-shadow:none}
-  .btn.wide-lt{background:#eef4f7;color:var(--dark);box-shadow:none}
-  .bottom{margin-top:auto;padding:12px 0 18px}
-  .bottom .hint{text-align:center;font-size:10.5px;color:var(--muted-l);margin-top:8px}
-  .link{color:var(--blue);font-weight:600;font-size:12.5px;cursor:pointer}
+  .h2s{font-size:20px;font-weight:600;line-height:1.2;margin-bottom:4px}
+  .sub{font-size:12px;line-height:1.5;color:var(--muted);margin-bottom:14px}
 
-  /* app bar (concierge / lk) */
-  .appbar{display:flex;align-items:center;gap:11px;padding:2px 18px 12px;border-bottom:1px solid #eef3f6}
-  .appbar .logo{width:36px;height:36px;border-radius:11px;background:var(--grad);display:flex;align-items:center;justify-content:center;flex:0 0 36px}
-  .appbar .logo svg{width:21px;height:21px;color:#fff}
-  .appbar .nm{flex:1;min-width:0}
-  .appbar .nm b{font-size:14px;font-weight:600;display:block;line-height:1.2}
-  .appbar .nm span{font-size:11px;color:var(--green);font-weight:600;display:flex;align-items:center;gap:5px}
-  .appbar .nm span.mut{color:var(--muted)}
-  .appbar .nm span::before{content:"";width:6px;height:6px;border-radius:50%;background:var(--green)}
-  .appbar .nm span.mut::before{display:none}
-  .appbar .burger{display:flex;flex-direction:column;gap:4px;width:22px;flex:0 0 22px;margin-left:auto}
-  .appbar .burger i{height:2.5px;border-radius:2px;background:#8194a0;display:block}
-  .appbar.plain{padding-top:2px}
-  .appbar .back{width:32px;height:32px;border-radius:50%;background:var(--bg);display:flex;align-items:center;justify-content:center;color:var(--dark);flex:0 0 32px}
-  .appbar .htitle{font-size:16px;font-weight:600}
-  .appbar .x{margin-left:auto;color:var(--muted-l);cursor:pointer;width:24px;height:24px}
+  /* headers (no logo) */
+  .tophead{display:flex;align-items:center;justify-content:flex-end;padding:2px 18px 8px;min-height:36px}
+  .tophead .av{width:32px;height:32px;border-radius:50%;background:#eef4f7;display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:600;color:var(--muted)}
+  .tophead .burger{display:flex;flex-direction:column;gap:4px;width:22px}
+  .tophead .burger i{height:2.5px;border-radius:2px;background:#8194a0;display:block}
 
-  /* neutral app mark */
-  .wm-logo{display:inline-flex;align-items:center;gap:6px}
-  .wm-logo svg{width:20px;height:20px;color:var(--blue)}
-  .wm-logo b{font-size:16px;font-weight:700;letter-spacing:-.3px;color:var(--dark)}
-
-  /* chat */
+  /* concierge chat */
+  .chat-head{display:flex;align-items:center;gap:11px;padding:2px 18px 12px;border-bottom:1px solid #eef3f6}
+  .chat-head .ava{width:38px;height:38px;border-radius:50%;background:var(--grad);display:flex;align-items:center;justify-content:center;flex:0 0 38px}
+  .chat-head .ava svg{width:21px;height:21px;color:#fff}
+  .chat-head .nm b{font-size:14px;font-weight:600;display:block;line-height:1.2}
+  .chat-head .nm span{font-size:11px;color:var(--green);font-weight:600;display:flex;align-items:center;gap:5px}
+  .chat-head .nm span::before{content:"";width:6px;height:6px;border-radius:50%;background:var(--green)}
   .chat{flex:1;display:flex;flex-direction:column;gap:9px;padding:12px 15px 8px;overflow-y:auto;background:#F7FBFD}
   .chat::-webkit-scrollbar{width:0}
   .bubble{max-width:82%;padding:10px 12px;font-size:12.5px;line-height:1.45;border-radius:15px}
@@ -116,217 +85,187 @@
   .bubble .tm{display:block;font-size:9px;margin-top:3px;opacity:.6}
   .bubble.out .tm{text-align:right}
   .daydiv{align-self:center;font-size:10px;color:var(--muted-l);background:#eaf3f8;padding:3px 10px;border-radius:10px}
-  .pay-link-card{align-self:flex-start;max-width:88%;background:#fff;border:1px solid #e2eef5;border-radius:15px;border-bottom-left-radius:5px;padding:11px 12px;box-shadow:0 4px 14px rgba(16,152,212,.08)}
-  .pay-link-card .plc-top{display:flex;align-items:center;gap:10px}
-  .pay-link-card .plc-ic{width:38px;height:38px;border-radius:10px;background:var(--bg);display:flex;align-items:center;justify-content:center;flex:0 0 38px}
-  .pay-link-card .plc-ic svg{width:22px;height:22px;color:var(--blue)}
-  .pay-link-card b{font-size:13px;font-weight:600;display:block}
-  .pay-link-card span{font-size:11px;color:var(--muted)}
-  .pay-link-card .plc-btn{margin-top:10px;background:var(--grad);color:#fff;border-radius:10px;height:38px;display:flex;align-items:center;justify-content:center;gap:7px;font-size:12.5px;font-weight:600}
-  .pay-link-card .plc-btn svg{width:14px;height:14px}
+  .plink{align-self:flex-start;max-width:88%;background:#fff;border:1px solid #e2eef5;border-radius:15px;border-bottom-left-radius:5px;padding:11px 12px;box-shadow:0 4px 14px rgba(16,152,212,.08)}
+  .plink b{font-size:13px;font-weight:600;display:block}
+  .plink span{font-size:11px;color:var(--muted)}
+  .plink .pb{margin-top:10px;background:var(--grad);color:#fff;border-radius:10px;height:38px;display:flex;align-items:center;justify-content:center;font-size:12.5px;font-weight:600}
   .composer{display:flex;align-items:center;gap:9px;padding:9px 14px;border-top:1px solid #eef3f6;background:#fff}
   .composer .inp{flex:1;height:36px;border-radius:18px;background:var(--bg);display:flex;align-items:center;padding:0 15px;font-size:12px;color:var(--muted-l)}
   .composer .snd{width:36px;height:36px;border-radius:50%;background:var(--grad);display:flex;align-items:center;justify-content:center;flex:0 0 36px}
   .composer .snd svg{width:16px;height:16px;color:#fff}
 
-  /* order / payment */
-  .order-item{display:flex;align-items:center;gap:12px;background:#F5FAFD;border-radius:16px;padding:12px 14px;margin-bottom:14px}
-  .order-item .ic{width:46px;height:46px;border-radius:12px;background:var(--grad);display:flex;align-items:center;justify-content:center;flex:0 0 46px}
-  .order-item .ic svg{width:25px;height:25px;color:#fff}
-  .order-item b{font-size:14px;font-weight:600;display:block}
+  /* buttons */
+  .btn{background:var(--grad);color:#fff;border:none;border-radius:14px;height:50px;width:100%;display:flex;align-items:center;justify-content:center;font-size:14px;font-weight:600;font-family:var(--font);cursor:pointer;box-shadow:0 12px 26px rgba(16,152,212,.3)}
+  .btn.dis{background:#dbe6ec;color:#fff;box-shadow:none}
+  .pilllink{display:inline-block;background:var(--bg);color:var(--blue);border-radius:9px;padding:7px 13px;font-size:11.5px;font-weight:600;cursor:pointer}
+  .link{color:var(--blue);font-weight:600;font-size:12px;cursor:pointer}
+  .bottom{margin-top:auto;padding:12px 0 18px}
+  .bottom .hint{text-align:center;font-size:10.5px;color:var(--muted-l);margin-top:8px}
+
+  /* order */
+  .order-item{display:flex;align-items:center;gap:12px;background:#F5FAFD;border-radius:16px;padding:13px 15px;margin-bottom:14px}
+  .order-item b{font-size:14px;font-weight:600}
   .order-item .pr{font-size:15px;font-weight:700;margin-left:auto}
   .sect-h{font-size:13px;font-weight:600;margin:4px 0 10px}
   .pay-row{display:flex;align-items:center;gap:12px;padding:9px 0}
-  .pay-row .pic{width:38px;height:38px;border-radius:10px;flex:0 0 38px;display:flex;align-items:center;justify-content:center;color:#fff;font-weight:800;font-size:15px}
-  .pay-row .pic.card{background:var(--blue)}
-  .pay-row .pic.ya{background:#111;color:#FC3F1D}
-  .pay-row .pic.split{background:#5C4EE5}
+  .pay-row .pic{width:38px;height:38px;border-radius:10px;flex:0 0 38px;display:flex;align-items:center;justify-content:center;color:#fff}
   .pay-row .pic svg{width:20px;height:20px}
+  .pay-row .pic.card{background:var(--blue)}
+  .pay-row .pic.fast{background:var(--blue-l)}
+  .pay-row .pic.part{background:#7a8b94}
   .pay-row .pm{flex:1;min-width:0}
   .pay-row .pm b{font-size:13px;font-weight:600;display:block}
   .pay-row .pm span{font-size:11px;color:var(--muted)}
   .pay-row .radio{width:20px;height:20px;border-radius:50%;border:2px solid #cddbe3;flex:0 0 20px}
   .pay-row.on .radio{border:6px solid var(--blue)}
   .promo{display:flex;align-items:center;gap:8px;border:1.5px solid var(--line);border-radius:12px;padding:0 6px 0 14px;height:44px;margin:6px 0 12px}
-  .promo input{flex:1;border:none;outline:none;font-family:var(--font);font-size:12.5px;color:var(--dark);background:transparent}
-  .promo .ap{color:var(--blue);font-weight:600;font-size:12.5px;padding:8px 12px;cursor:pointer}
+  .promo .ph{flex:1;font-size:12.5px;color:var(--muted-l)}
+  .promo .ap{color:var(--blue);font-weight:600;font-size:12.5px;padding:8px 12px}
   .order-list{border-top:1px solid #eef3f6;padding-top:10px}
   .order-list .ol{font-size:12px;color:var(--muted);padding:3px 0;line-height:1.4}
   .order-total{display:flex;justify-content:space-between;align-items:baseline;border-top:1px solid #eef3f6;margin-top:10px;padding-top:12px}
   .order-total .l{font-size:14px;font-weight:600}
   .order-total .v{font-size:19px;font-weight:700}
 
-  /* login */
-  .auth-illu{width:76px;height:76px;border-radius:22px;background:var(--grad);display:flex;align-items:center;justify-content:center;margin:6px auto 16px;box-shadow:0 14px 30px rgba(16,152,212,.28)}
-  .auth-illu svg{width:38px;height:38px;color:#fff}
-  .auth-btn{min-height:50px;border-radius:14px;display:flex;align-items:center;justify-content:center;gap:10px;font-size:13.5px;font-weight:600;margin-bottom:10px;position:relative;cursor:pointer}
+  /* auth */
+  .s-auth{background:linear-gradient(160deg,#cfe8f6 0%,#eef8fc 60%)}
+  .auth-modal{background:#fff;border-radius:22px;margin:auto 16px;padding:22px 20px 20px;box-shadow:0 24px 60px rgba(5,19,26,.18)}
+  .auth-head{display:flex;align-items:flex-start;justify-content:space-between;margin-bottom:8px}
+  .auth-head h3{font-size:21px;font-weight:700}
+  .auth-x{width:26px;height:26px;border-radius:50%;background:#eef1f3;color:#9aa8b0;display:flex;align-items:center;justify-content:center;font-size:12px;flex:0 0 26px}
+  .auth-sub{font-size:12.5px;line-height:1.5;color:var(--muted);margin-bottom:18px}
+  .auth-field{border:1.5px solid var(--line);border-radius:12px;padding:8px 14px;margin-bottom:16px;min-height:52px;display:flex;flex-direction:column;justify-content:center}
+  .auth-field .lb{font-size:13px;color:var(--muted-l)}
+  .auth-btn{min-height:50px;border-radius:14px;display:flex;align-items:center;justify-content:center;gap:10px;font-size:14px;font-weight:600;margin-bottom:10px;position:relative;cursor:pointer}
+  .auth-btn.dis{background:#c9d3d8;color:#fff}
   .auth-btn.yid{background:var(--dark);color:#fff}
-  .auth-btn.yid .yb{position:absolute;left:14px;width:26px;height:26px;border-radius:50%;background:#FC3F1D;color:#fff;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:14px}
-  .auth-btn.white{background:#fff;border:1.5px solid var(--line);color:var(--dark)}
-  .auth-divider{display:flex;align-items:center;gap:10px;margin:6px 0 12px;color:var(--muted-l);font-size:11px}
-  .auth-divider::before,.auth-divider::after{content:"";flex:1;height:1px;background:#eef3f6}
-  .field{border:1.5px solid var(--line);border-radius:13px;padding:8px 14px;margin-bottom:10px;min-height:50px;display:flex;align-items:center;gap:11px;background:#fff}
-  .field .fic{width:20px;height:20px;color:var(--blue-l);flex:0 0 20px}
-  .field .fv{flex:1;min-width:0}
-  .field .fl{font-size:10px;color:var(--muted-l);display:block;margin-bottom:1px}
-  .field .ft{font-size:13px;font-weight:500;color:var(--dark)}
-  .field.empty .ft{color:var(--muted-l);font-weight:400}
-  .field .chev{color:var(--muted-l);margin-left:auto;width:16px;height:16px;flex:0 0 16px}
-  .row2{display:flex;gap:10px}
-  .row2 .field{flex:1}
-  .consent{font-size:10px;color:var(--muted-l);line-height:1.45;margin:2px 0 4px;display:flex;gap:8px}
-  .consent .cb{width:16px;height:16px;border-radius:5px;background:var(--blue);flex:0 0 16px;display:flex;align-items:center;justify-content:center}
-  .consent .cb svg{width:10px;height:10px;color:#fff}
-  .consent u{color:var(--muted)}
+  .auth-btn.yid .yb{position:absolute;left:14px;width:26px;height:26px;border-radius:50%;background:#FC3F1D;color:#fff;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:13px}
 
-  /* success card (framed) */
-  .succ-frame{border:1px solid #e8f0f4;border-radius:20px;padding:14px;background:#fff;box-shadow:0 8px 26px rgba(5,19,26,.06)}
-  .succ-frame .sf-top{display:flex;align-items:center;justify-content:space-between;margin-bottom:12px}
-  .chip-ok{display:inline-flex;align-items:center;gap:6px;background:#E8F7EE;color:var(--green);border-radius:16px;padding:6px 12px;font-size:12px;font-weight:600}
+  /* success / thanks */
+  .thanks{flex:1;display:flex;flex-direction:column;align-items:center;text-align:center;padding:0 26px;justify-content:center}
+  .chip-ok{display:inline-flex;align-items:center;gap:8px;background:#E8F7EE;color:var(--green);border-radius:20px;padding:8px 15px;font-size:13px;font-weight:600;margin-bottom:22px}
   .chip-ok svg{width:15px;height:15px}
-  .succ-illu{height:150px;border-radius:14px;background:linear-gradient(135deg,#63BCE3,#1098D4);display:flex;align-items:center;justify-content:center;margin-bottom:14px;position:relative;overflow:hidden}
-  .succ-illu svg{width:64px;height:64px;color:#fff;opacity:.92}
-  .succ-illu::after{content:"";position:absolute;inset:0;background:radial-gradient(120px 80px at 75% 20%,rgba(255,255,255,.25),transparent)}
-  .succ-frame h2{font-size:17px;font-weight:600;margin-bottom:5px}
-  .succ-frame p{font-size:12px;color:var(--muted);line-height:1.5;margin-bottom:14px}
-
-  /* generic success screen */
-  .done-block{flex:1;display:flex;flex-direction:column;align-items:center;text-align:center;padding-top:8px}
-  .done-ring{width:74px;height:74px;border-radius:50%;background:var(--green);display:flex;align-items:center;justify-content:center;margin:8px 0 14px;box-shadow:0 12px 30px rgba(39,174,96,.28);animation:pop .4s cubic-bezier(.2,1.3,.5,1)}
-  .done-ring svg{width:36px;height:36px;color:#fff}
+  .thanks h2{font-size:22px;font-weight:600;line-height:1.2;margin-bottom:10px}
+  .thanks p{font-size:13px;line-height:1.5;color:var(--muted);margin-bottom:24px}
+  .thanks .btn{width:100%}
+  .ok-ring{width:84px;height:84px;border-radius:50%;background:var(--green);display:flex;align-items:center;justify-content:center;margin-bottom:20px;box-shadow:0 14px 34px rgba(39,174,96,.28);animation:pop .4s cubic-bezier(.2,1.3,.5,1)}
+  .ok-ring svg{width:40px;height:40px;color:#fff}
   @keyframes pop{0%{transform:scale(.5);opacity:0}100%{transform:scale(1);opacity:1}}
-  .done-block h2{font-size:19px;font-weight:600;margin-bottom:7px}
-  .done-block .p{font-size:12px;color:var(--muted);line-height:1.5;margin-bottom:16px;padding:0 6px}
-  .kv{background:var(--bg);border-radius:14px;padding:12px 15px;width:100%;text-align:left;margin-bottom:12px}
-  .kv .r{padding:5px 0}
-  .kv .r .k{font-size:10.5px;color:var(--muted-l);display:block}
-  .kv .r .v{font-size:12.5px;font-weight:600;line-height:1.35}
+  .kv-card{background:var(--bg);border-radius:16px;padding:14px 16px;width:100%;text-align:left;font-size:12.5px;line-height:1.5;margin-bottom:20px}
+  .kv-card .k{color:var(--muted-l);font-size:10.5px;margin-top:9px}
+  .kv-card .k:first-child{margin-top:0}
 
-  /* prep list */
-  .prep{background:#F1F8FC;border-radius:14px;padding:13px 15px;text-align:left;width:100%;margin-bottom:12px}
-  .prep h4{font-size:12.5px;font-weight:600;margin-bottom:9px}
-  .prep ol{list-style:none;counter-reset:p;display:flex;flex-direction:column;gap:7px}
-  .prep li{counter-increment:p;font-size:11px;line-height:1.35;color:var(--dark);display:flex;gap:8px}
-  .prep li::before{content:counter(p);flex:0 0 16px;width:16px;height:16px;border-radius:50%;background:#fff;color:var(--blue);font-size:9px;font-weight:700;display:flex;align-items:center;justify-content:center;margin-top:1px}
-
-  /* LK welcome header */
-  .lk-hi{font-size:19px;font-weight:600;margin-bottom:10px}
+  /* LK */
+  .lk-hi{font-size:20px;font-weight:600;margin-bottom:10px}
   .lk-hi span{color:var(--muted-l);font-weight:600}
   .lk-chip{display:inline-flex;align-items:center;gap:7px;background:#dceefb;color:var(--dark);border-radius:14px;padding:7px 12px;font-size:12px;font-weight:600;margin-bottom:12px}
-  .lk-chip .rf{margin-left:auto}
   .points{display:flex;align-items:center;gap:12px;background:#dcefff;border-radius:14px;padding:11px 13px;margin-bottom:14px}
   .points .pi{width:40px;height:40px;border-radius:11px;background:var(--blue);display:flex;align-items:center;justify-content:center;flex:0 0 40px}
   .points .pi svg{width:22px;height:22px;color:#fff}
   .points b{font-size:13px;font-weight:600;display:block}
   .points span{font-size:11px;color:#3a5560;line-height:1.35}
-
-  .status-card{background:#fff;border:1px solid #eef3f6;border-radius:16px;padding:14px;box-shadow:0 2px 12px rgba(5,19,26,.05);margin-bottom:12px}
+  .lk-card{background:#fff;border:1px solid #eef3f6;border-radius:16px;padding:14px;box-shadow:0 2px 12px rgba(5,19,26,.05);margin-bottom:12px}
   .st-flag{display:inline-flex;align-items:center;gap:6px;font-size:11.5px;font-weight:600;margin-bottom:7px}
   .st-flag svg{width:14px;height:14px}
-  .st-flag.red{color:var(--red)}
-  .st-flag.green{color:var(--green)}
-  .st-flag.orange{color:var(--orange)}
-  .status-card .sc-h{font-size:14.5px;font-weight:600;margin-bottom:3px;line-height:1.25}
-  .status-card .sc-d{font-size:11.5px;color:var(--muted);line-height:1.45}
-  .status-card .sc-box{background:#F6FAFC;border-radius:11px;padding:11px 13px;margin-top:11px;font-size:11.5px;line-height:1.6}
-  .status-card .sc-box .k{color:var(--muted-l)}
-  .status-card .sc-links{display:flex;gap:16px;margin-top:11px}
-  .status-card .doc-thumb{width:44px;height:44px;border-radius:10px;object-fit:cover;flex:0 0 44px;background:var(--grad);display:flex;align-items:center;justify-content:center;color:#fff;font-weight:600;font-size:14px}
-  .status-card .sc-row{display:flex;gap:11px;align-items:flex-start}
-  .status-card .sc-row .m{flex:1;min-width:0}
+  .st-flag.red{color:var(--red)} .st-flag.green{color:var(--green)} .st-flag.orange{color:var(--orange)}
+  .lk-card .h{font-size:14.5px;font-weight:600;margin-bottom:3px;line-height:1.25}
+  .lk-card .d{font-size:11.5px;color:var(--muted);line-height:1.45}
+  .lk-card .kv{background:#F6FAFC;border-radius:11px;padding:11px 13px;margin-top:11px;font-size:11.5px;line-height:1.6}
+  .lk-card .links{display:flex;gap:16px;margin-top:11px}
+  .lk-card .drow{display:flex;align-items:flex-start;gap:10px}
+  .lk-card .drow .m{flex:1;min-width:0}
+  .doc-thumb{width:44px;height:44px;border-radius:50%;flex:0 0 44px;background:var(--grad);display:flex;align-items:center;justify-content:center;color:#fff;font-weight:600;font-size:14px}
+
+  /* recommendations */
+  .rec-card{background:#F5FAFD;border-radius:16px;padding:15px}
+  .rec-title{font-size:13.5px;font-weight:600;margin-bottom:11px;line-height:1.3}
+  .rec-list{list-style:none;counter-reset:r;display:flex;flex-direction:column;gap:7px}
+  .rec-list li{counter-increment:r;font-size:11px;line-height:1.35;display:flex;gap:8px}
+  .rec-list li::before{content:counter(r);flex:0 0 16px;width:16px;height:16px;border-radius:50%;background:#fff;color:var(--blue);font-size:9px;font-weight:700;display:flex;align-items:center;justify-content:center;margin-top:1px}
 
   /* rating sheet */
-  .sheet-dim{position:absolute;inset:0;background:rgba(5,19,26,.4);display:flex;align-items:flex-end;z-index:20}
-  .sheet{background:#fff;border-radius:24px 24px 0 0;width:100%;padding:8px 20px 22px;max-height:86%;overflow-y:auto}
-  .sheet::-webkit-scrollbar{width:0}
-  .grab{width:40px;height:4px;border-radius:2px;background:#dfe8ed;margin:0 auto 14px}
-  .sheet h3{font-size:16px;font-weight:600;margin-bottom:6px}
-  .sheet .sh-sub{font-size:11.5px;color:var(--muted);line-height:1.5;margin-bottom:16px}
-  .rate-row{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:8px 0;border-bottom:1px solid #f1f5f7}
-  .rate-row .rl{font-size:12px;line-height:1.3;flex:1}
-  .stars{display:flex;gap:4px;flex:0 0 auto}
-  .stars svg{width:19px;height:19px;color:#dfe8ed}
-  .stars svg.on{color:var(--orange)}
-  .sh-comment{margin:14px 0;border:1.5px solid var(--line);border-radius:12px;padding:11px 13px;min-height:64px;font-size:12px;color:var(--muted-l)}
+  .dim{position:absolute;inset:0;background:rgba(5,19,26,.4);display:flex;align-items:flex-end;z-index:20}
+  .sheet{background:#fff;border-radius:24px 24px 0 0;width:100%;padding:8px 24px 26px;text-align:center}
+  .grab{width:40px;height:4px;border-radius:2px;background:#dfe8ed;margin:0 auto 16px}
+  .sheet h3{font-size:17px;font-weight:600;margin-bottom:6px}
+  .sheet p{font-size:12.5px;color:var(--muted);margin-bottom:16px}
+  .stars{display:flex;justify-content:center;gap:8px;margin-bottom:20px}
+  .stars svg{width:34px;height:34px;color:var(--orange)}
+  .sheet .btn{margin-bottom:12px}
+  .skip{font-size:12px;color:var(--muted-l);cursor:pointer}
 
   /* results */
+  .res-wrap{background:#F5FAFD;border-radius:16px;padding:12px}
+  .res-wrap .rw-t{font-size:14.5px;font-weight:600;margin:0 2px 2px}
+  .res-wrap .rw-s{font-size:11px;color:var(--muted);margin:0 2px 10px;line-height:1.35}
   .seg{display:inline-flex;background:#eef4f7;border-radius:12px;padding:3px;margin-bottom:12px}
-  .seg span{font-size:12px;font-weight:600;padding:6px 16px;border-radius:9px;color:var(--muted)}
+  .seg span{font-size:12px;font-weight:600;padding:6px 16px;border-radius:9px;color:var(--muted);cursor:pointer}
   .seg span.on{background:#fff;color:var(--dark);box-shadow:0 1px 4px rgba(5,19,26,.08)}
-  .hide-opt{display:flex;align-items:center;gap:9px;font-size:12px;color:var(--muted);margin-bottom:12px}
+  .hide-opt{display:flex;align-items:center;gap:9px;font-size:12px;color:var(--muted);margin-bottom:14px}
   .hide-opt .cb{width:18px;height:18px;border-radius:6px;border:2px solid #cddbe3;flex:0 0 18px;display:flex;align-items:center;justify-content:center}
   .hide-opt .cb.on{background:var(--blue);border-color:var(--blue)}
   .hide-opt .cb.on svg{width:11px;height:11px;color:#fff}
-  .cap-date{font-size:13px;font-weight:600;margin-bottom:10px}
-  .cap-date span{color:var(--muted-l);font-weight:500;margin-left:6px}
-  .metric{background:#fff;border:1px solid #eef3f6;border-radius:15px;padding:13px 14px;margin-bottom:10px;box-shadow:0 2px 10px rgba(5,19,26,.04);cursor:pointer}
-  .metric .mt{display:flex;justify-content:space-between;align-items:flex-start;gap:10px;margin-bottom:3px}
-  .metric .mn{font-size:13px;font-weight:600;line-height:1.25}
+  .checkup-row{display:flex;align-items:center;justify-content:space-between;margin-bottom:12px}
+  .checkup-row b{font-size:15px;font-weight:600}
+  .checkup-row .dt{font-size:11px;color:var(--muted-l);margin-left:8px}
+  .chev-c{width:32px;height:32px;border-radius:50%;border:1.5px solid #e2e8ec;display:flex;align-items:center;justify-content:center;color:var(--muted-l);font-size:11px}
+  .metric{background:#fff;border-radius:14px;padding:12px 13px;margin-bottom:10px;box-shadow:0 2px 10px rgba(5,19,26,.05);cursor:pointer}
+  .metric.plain{box-shadow:none;border:1px solid #eef3f6}
+  .metric .top{display:flex;justify-content:space-between;align-items:flex-start;gap:8px;margin-bottom:4px}
+  .metric .nm{font-size:12px;font-weight:600;line-height:1.25}
   .pill{font-size:9px;font-weight:700;color:#fff;border-radius:9px;padding:3px 8px;white-space:nowrap}
-  .pill.green{background:var(--green)}
-  .pill.blue{background:var(--blue)}
-  .pill.red{background:var(--red)}
-  .metric .ref{font-size:10px;color:var(--muted-l);margin-bottom:8px}
-  .metric .val{font-size:15px;font-weight:700;margin-bottom:9px}
-  .metric .val small{font-size:11px;font-weight:500;color:var(--muted)}
+  .pill.green{background:var(--green)} .pill.blue{background:var(--blue)} .pill.red{background:var(--red)}
+  .metric .ref{font-size:10px;color:var(--muted-l);margin-bottom:6px;line-height:1.3}
+  .metric .val{font-size:14px;font-weight:700;margin-bottom:8px}
   .scale{position:relative;height:6px;border-radius:3px;background:linear-gradient(90deg,#1098D4 0%,#7fc6a0 42%,#c9d16a 60%,#E14C4C 100%);margin-bottom:5px}
-  .scale .pt{position:absolute;top:50%;transform:translate(-50%,-50%);width:14px;height:14px;border-radius:50%;background:#fff;border:3px solid var(--dark)}
+  .scale .pt{position:absolute;top:50%;transform:translate(-50%,-50%);width:13px;height:13px;border-radius:50%;background:#fff;border:2.5px solid var(--dark)}
   .scale-lbl{display:flex;justify-content:space-between;font-size:9px;color:var(--muted-l)}
 
   /* param detail */
-  .pd-tabs{display:inline-flex;background:#eef4f7;border-radius:11px;padding:3px;margin:10px 0 14px}
-  .pd-tabs span{font-size:12px;font-weight:600;padding:6px 16px;border-radius:8px;color:var(--muted);cursor:pointer}
-  .pd-tabs span.on{background:#fff;color:var(--dark);box-shadow:0 1px 4px rgba(5,19,26,.08)}
-  .pd-ref{display:flex;align-items:baseline;justify-content:space-between;gap:10px;margin-bottom:10px}
-  .pd-ref .rl{font-size:10.5px;color:var(--muted-l);line-height:1.4}
-  .pd-ref .rv{font-size:15px;font-weight:700;white-space:nowrap}
-  .pd-block{margin-top:16px}
-  .pd-block h4{font-size:14px;font-weight:600;margin-bottom:7px}
-  .pd-block p{font-size:12px;line-height:1.55;color:#2c3e46}
-  .pd-graph{margin-top:8px;background:#F7FBFD;border:1px solid #eef3f6;border-radius:12px;padding:12px 8px 4px}
+  .pd-head{display:flex;align-items:center;justify-content:space-between;padding:4px 20px 12px;border-bottom:1px solid #eef3f6}
+  .pd-name{font-size:13px;font-weight:500;color:var(--muted)}
+  .pd-x{color:var(--muted-l);font-size:15px;cursor:pointer}
+  .pd-ref-row{display:flex;align-items:flex-start;justify-content:space-between;gap:10px;margin-bottom:10px}
+  .pd-ref{font-size:10.5px;color:var(--muted-l);line-height:1.4}
+  .pd-i{width:32px;height:32px;border-radius:50%;border:1.5px solid #e2e8ec;display:flex;align-items:center;justify-content:center;color:var(--muted-l);font-style:italic;font-size:13px;flex:0 0 32px}
+  .pd-val{font-size:17px;font-weight:700;margin-bottom:9px;white-space:nowrap}
+  .pd-div{height:1px;background:#eef3f6;margin:16px 0}
+  .pd-h3{font-size:16px;font-weight:600;margin-bottom:9px}
+  .pd-h4{font-size:14px;font-weight:600;margin:16px 0 8px}
+  .pd-desc{font-size:12px;line-height:1.55;color:#2c3e46}
+  .pd-graph{margin-top:6px}
   .pd-graph svg{width:100%;height:auto;display:block}
-  .doc-cta{margin-top:16px;background:#F1F8FC;border-radius:14px;padding:13px 15px;display:flex;gap:11px;align-items:center}
-  .doc-cta .di{width:40px;height:40px;border-radius:11px;background:var(--grad);display:flex;align-items:center;justify-content:center;flex:0 0 40px}
-  .doc-cta .di svg{width:22px;height:22px;color:#fff}
-  .doc-cta b{font-size:12.5px;font-weight:600;display:block}
-  .doc-cta span{font-size:11px;color:var(--muted);line-height:1.35}
-
-  /* progress card */
-  .prog-h{font-size:14px;font-weight:600;line-height:1.35;margin-bottom:12px}
-  .prog-card{background:#fff;border:1px solid #eef3f6;border-radius:15px;padding:14px;box-shadow:0 2px 10px rgba(5,19,26,.04)}
-  .prog-card .pc-name{font-size:14px;font-weight:600;margin-bottom:12px}
-  .prog-point{padding-left:18px;position:relative;padding-bottom:14px}
-  .prog-point::before{content:"";position:absolute;left:3px;top:4px;width:9px;height:9px;border-radius:50%;background:var(--blue)}
-  .prog-point::after{content:"";position:absolute;left:7px;top:12px;bottom:0;width:2px;background:#e5eef2}
-  .prog-point:last-child{padding-bottom:0}
-  .prog-point:last-child::after{display:none}
-  .prog-point .pp-d{font-size:10.5px;color:var(--muted-l)}
-  .prog-point .pp-v{font-size:15px;font-weight:700;margin:2px 0}
-  .prog-point .pp-ref{font-size:10.5px;color:var(--muted-l);margin-bottom:5px}
 
   /* doctor booking */
   .cap-h{font-size:12.5px;font-weight:600;margin:2px 0 9px}
   .cap-h.mt{margin-top:16px}
   .date-chips{display:flex;gap:8px}
-  .date-chip{flex:1;border:1.5px solid var(--line);border-radius:13px;padding:9px 0;text-align:center;background:#fff;cursor:pointer}
-  .date-chip span{font-size:10px;color:var(--muted);display:block}
-  .date-chip b{font-size:16px;font-weight:600;display:block;margin-top:1px}
-  .date-chip small{font-size:9px;color:var(--muted-l)}
-  .date-chip.on{background:var(--blue);border-color:var(--blue)}
-  .date-chip.on span,.date-chip.on small{color:rgba(255,255,255,.85)}
+  .date-chip{flex:1;border:1.5px solid var(--line);border-radius:13px;padding:8px 0;text-align:center;background:#fff;font-size:10px;color:var(--muted);cursor:pointer}
+  .date-chip b{display:block;font-size:16px;font-weight:600;color:var(--dark);margin:1px 0}
+  .date-chip.on{background:var(--blue);border-color:var(--blue);color:rgba(255,255,255,.85)}
   .date-chip.on b{color:#fff}
   .slots{display:grid;grid-template-columns:1fr 1fr;gap:8px}
   .slot{height:40px;border-radius:11px;border:1.5px solid var(--line);display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:500;background:#fff;cursor:pointer}
   .slot.on{background:var(--blue);border-color:var(--blue);color:#fff;font-weight:600}
-  .slot.off{opacity:.4}
-  .fmt-row{display:flex;align-items:center;gap:10px;border:1.5px solid var(--line);border-radius:12px;padding:11px 13px;font-size:12.5px;font-weight:500;background:#fff;margin-bottom:8px}
-  .fmt-row svg{width:18px;height:18px;color:var(--blue)}
+  .fmt-row{display:flex;align-items:center;gap:10px;border:1.5px solid var(--line);border-radius:12px;padding:12px 14px;font-size:13px;font-weight:500;background:#fff;margin-bottom:8px}
   .fmt-row .radio{width:18px;height:18px;border-radius:50%;border:2px solid #cddbe3;flex:0 0 18px;margin-left:auto}
   .fmt-row.on{border-color:var(--blue);background:#F5FAFD}
   .fmt-row.on .radio{border:5px solid var(--blue)}
   .doc-ava{width:88px;height:88px;border-radius:50%;background:var(--grad);display:flex;align-items:center;justify-content:center;color:#fff;font-size:28px;font-weight:600;margin:6px auto 12px;position:relative}
   .doc-ava .ok{position:absolute;right:2px;bottom:2px;width:26px;height:26px;border-radius:50%;background:var(--green);border:3px solid #fff;display:flex;align-items:center;justify-content:center}
   .doc-ava .ok svg{width:13px;height:13px;color:#fff}
+
+  /* map */
+  .map{position:relative;border-radius:13px;overflow:hidden;height:82px;margin-bottom:10px;border:1.5px solid var(--line)}
+  .map svg.bg{position:absolute;inset:0;width:100%;height:100%}
+  .map .open{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);background:#fff;border-radius:18px;padding:7px 13px;font-size:11px;font-weight:600;display:flex;gap:6px;align-items:center;white-space:nowrap;box-shadow:0 2px 10px rgba(5,19,26,.15)}
+  .map .open svg{width:11px;height:13px}
+  .map .wm{position:absolute;right:9px;bottom:5px;font-size:9px;color:#8d8d85;font-weight:700}
+  .fld{border:1.5px solid var(--line);border-radius:13px;padding:8px 14px;margin-bottom:10px;min-height:52px;display:flex;flex-direction:column;justify-content:center}
+  .fld .lb{font-size:10px;color:var(--muted-l);margin-bottom:1px}
+  .fld b{font-size:13px;font-weight:500;color:var(--dark)}
+  .row2{display:flex;gap:10px}
+  .row2 .fld{flex:1}
 
   .stage{display:none;flex-direction:column;flex:1;min-height:0}
   .stage.on{display:flex}
@@ -338,9 +277,6 @@
   .ctrl:hover:not(:disabled){background:var(--blue);color:#fff;border-color:var(--blue)}
   .ctrl:disabled{opacity:.35;cursor:default}
   .ctrl.next{width:56px;height:56px;background:var(--grad);color:#fff;border:none;box-shadow:0 12px 26px rgba(16,152,212,.34)}
-  .dots{display:flex;gap:5px;flex-wrap:wrap;justify-content:center;max-width:210px}
-  .dots span{width:7px;height:7px;border-radius:4px;background:#d7e6ee;transition:.3s;cursor:pointer}
-  .dots span.active{width:18px;background:var(--blue)}
   .caption{margin-top:14px;font-size:12.5px;color:var(--muted);text-align:center;max-width:360px;line-height:1.5;min-height:20px}
 
   @media (max-width:980px){
@@ -354,30 +290,20 @@
 <body>
 
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
-  <symbol id="pulse" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9.2" fill="none" stroke="currentColor" stroke-width="1.7"/><path d="M5.6 12h3l1.6-4.2 3.2 8.4 1.6-4.2h3" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></symbol>
   <symbol id="i-check" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></symbol>
   <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M12 7v5.3l3.4 2" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></symbol>
   <symbol id="i-info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M12 11v5M12 7.6v.2" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol>
   <symbol id="i-refresh" viewBox="0 0 24 24"><path d="M20 11a8 8 0 0 0-14-4.5L4 8m0-4v4h4m-4 5a8 8 0 0 0 14 4.5L20 16m0 4v-4h-4" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></symbol>
-  <symbol id="i-phone" viewBox="0 0 24 24"><path d="M6.6 4h3l1.4 3.6-2 1.4a11 11 0 0 0 5 5l1.4-2 3.6 1.4v3a1.6 1.6 0 0 1-1.7 1.6C13 21.4 6.6 15 6 5.7A1.6 1.6 0 0 1 6.6 4Z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/></symbol>
-  <symbol id="i-mail" viewBox="0 0 24 24"><rect x="3.5" y="5.5" width="17" height="13" rx="2.4" fill="none" stroke="currentColor" stroke-width="1.7"/><path d="M4.5 7.5 12 12.5 19.5 7.5" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></symbol>
   <symbol id="i-user" viewBox="0 0 24 24"><circle cx="12" cy="8.5" r="3.6" fill="none" stroke="currentColor" stroke-width="1.7"/><path d="M5.5 19.5a6.5 6.5 0 0 1 13 0" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></symbol>
-  <symbol id="i-vial" viewBox="0 0 24 24"><path d="M8 3h8M9.5 3v13.5a2.5 2.5 0 0 0 5 0V3M9.5 10h5" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></symbol>
-  <symbol id="i-cal" viewBox="0 0 24 24"><rect x="4" y="5.5" width="16" height="14" rx="2.4" fill="none" stroke="currentColor" stroke-width="1.7"/><path d="M4 9.5h16M8 3.5v3M16 3.5v3" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></symbol>
-  <symbol id="i-send" viewBox="0 0 24 24"><path d="M4.5 12 20 4.5 15.5 20l-4-6-7-2Z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/></symbol>
   <symbol id="i-card" viewBox="0 0 24 24"><rect x="3.5" y="5.5" width="17" height="13" rx="2.4" fill="none" stroke="currentColor" stroke-width="1.7"/><path d="M3.5 9.5h17" stroke="currentColor" stroke-width="1.7"/></symbol>
-  <symbol id="i-doc" viewBox="0 0 24 24"><path d="M6 4v5a6 6 0 0 0 12 0V4" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/><circle cx="18.5" cy="15.5" r="2.5" fill="none" stroke="currentColor" stroke-width="1.7"/><path d="M12 15v2.5a4 4 0 0 0 4 4" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></symbol>
-  <symbol id="i-heart" viewBox="0 0 24 24"><path d="M12 20s-7-4.4-7-9.5A3.8 3.8 0 0 1 12 7a3.8 3.8 0 0 1 7 3.5C19 15.6 12 20 12 20Z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/></symbol>
-  <symbol id="i-drop" viewBox="0 0 24 24"><path d="M12 3.5s6 6.4 6 10.2A6 6 0 0 1 6 13.7C6 9.9 12 3.5 12 3.5Z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/></symbol>
-  <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="i-bolt" viewBox="0 0 24 24"><path d="M13 2 4 14h6l-1 8 9-12h-6l1-8z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/></symbol>
+  <symbol id="i-split" viewBox="0 0 24 24"><rect x="3.5" y="5.5" width="17" height="13" rx="2.4" fill="none" stroke="currentColor" stroke-width="1.7"/><path d="M8.5 5.5v13M15.5 5.5v13" stroke="currentColor" stroke-width="1.5"/></symbol>
+  <symbol id="i-send" viewBox="0 0 24 24"><path d="M4.5 12 20 4.5 15.5 20l-4-6-7-2Z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/></symbol>
   <symbol id="i-arrow-l" viewBox="0 0 24 24"><path d="M19 12H5M11 6l-6 6 6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
-  <symbol id="i-x" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></symbol>
+  <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
   <symbol id="i-star" viewBox="0 0 24 24"><path d="M12 3.5l2.6 5.3 5.9.8-4.3 4.1 1 5.8L12 16.8 6.8 19.5l1-5.8L3.5 9.6l5.9-.8L12 3.5Z" fill="currentColor"/></symbol>
   <symbol id="i-gift" viewBox="0 0 24 24"><rect x="4" y="9" width="16" height="11" rx="1.6" fill="none" stroke="currentColor" stroke-width="1.7"/><path d="M3 9h18v3H3zM12 9v11M12 9S10.5 4 8.5 4 6 7 8 9m4 0s1.5-5 3.5-5S18 7 16 9" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/></symbol>
-  <symbol id="i-video" viewBox="0 0 24 24"><rect x="3" y="6.5" width="12" height="11" rx="2.2" fill="none" stroke="currentColor" stroke-width="1.7"/><path d="M15 10.5l6-3v9l-6-3z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/></symbol>
-  <symbol id="i-pin" viewBox="0 0 24 24"><path d="M12 21s6.5-6 6.5-11a6.5 6.5 0 0 0-13 0C5.5 15 12 21 12 21Z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/><circle cx="12" cy="10" r="2.3" fill="none" stroke="currentColor" stroke-width="1.7"/></symbol>
-  <symbol id="i-map" viewBox="0 0 24 24"><path d="M9 4 3 6.5v13L9 17l6 2.5 6-2.5v-13L15 6.5 9 4zM9 4v13M15 6.5v13" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></symbol>
-  <symbol id="i-chevd" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="i-pin" viewBox="0 0 10 12"><path d="M5 0a5 5 0 0 1 5 5c0 3.5-5 7-5 7S0 8.5 0 5a5 5 0 0 1 5-5z" fill="#E14C4C"/><circle cx="5" cy="5" r="2" fill="#fff"/></symbol>
   <symbol id="i-wifi" viewBox="0 0 20 15"><path d="M2 5.2a12 12 0 0 1 16 0M4.6 8a8 8 0 0 1 10.8 0M7.2 10.7a4 4 0 0 1 5.6 0" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/><circle cx="10" cy="13" r="1" fill="currentColor"/></symbol>
   <symbol id="i-batt" viewBox="0 0 26 14"><rect x="1" y="1.5" width="21" height="11" rx="3" fill="none" stroke="currentColor" stroke-width="1.4"/><rect x="3" y="3.5" width="15" height="7" rx="1.5" fill="currentColor"/><rect x="23.2" y="5" width="2" height="4" rx="1" fill="currentColor"/></symbol>
   <symbol id="i-sig" viewBox="0 0 18 14"><rect x="0" y="9" width="3" height="5" rx="1" fill="currentColor"/><rect x="5" y="6" width="3" height="8" rx="1" fill="currentColor"/><rect x="10" y="3" width="3" height="11" rx="1" fill="currentColor"/><rect x="15" y="0" width="3" height="14" rx="1" fill="currentColor"/></symbol>
@@ -400,442 +326,421 @@
       <!-- 1. Concierge chat -->
       <div class="screen">
         <div class="statusbar"><span>9:41</span><span class="ic"><svg><use href="#i-sig"/></svg><svg><use href="#i-wifi"/></svg><svg><use href="#i-batt"/></svg></span></div>
-        <div class="appbar">
-          <div class="logo"><svg><use href="#pulse"/></svg></div>
-          <div class="nm"><b>Консьерж</b><span>на связи</span></div>
-          <div class="burger"><i></i><i></i><i></i></div>
+        <div class="chat-head">
+          <div class="ava"><svg><use href="#i-user"/></svg></div>
+          <div class="nm"><b>Консьерж партнёра</b><span>на связи</span></div>
         </div>
         <div class="chat">
           <div class="daydiv">Сегодня</div>
           <div class="bubble out">Хочу пройти чекап<span class="tm">9:38</span></div>
-          <div class="bubble in">Здравствуйте! Подберу подходящий чекап под ваш запрос. Рекомендую «Женское здоровье» — анализ крови и консультация врача.<span class="tm">9:39</span></div>
-          <div class="bubble in">Оставил ссылку на оплату — оформите заказ по ней.<span class="tm">9:40</span></div>
-          <div class="pay-link-card">
-            <div class="plc-top">
-              <div class="plc-ic"><svg><use href="#i-heart"/></svg></div>
-              <div><b>Женское здоровье</b><span>Анализ крови и консультация</span></div>
-            </div>
-            <div class="plc-btn"><svg><use href="#i-card"/></svg>Оформить заказ за 5 990 ₽</div>
+          <div class="bubble in">Здравствуйте! Подберу вам чекап. По вашему запросу подойдёт «Женское здоровье» — анализ крови и консультация врача.<span class="tm">9:39</span></div>
+          <div class="bubble in">Оставляю ссылку на оплату.<span class="tm">9:40</span></div>
+          <div class="plink">
+            <b>Женское здоровье</b><span>Анализ крови и консультация</span>
+            <div class="pb">Оформить заказ — 5 990 ₽</div>
           </div>
         </div>
         <div class="composer"><div class="inp">Сообщение…</div><div class="snd"><svg><use href="#i-send"/></svg></div></div>
       </div>
 
-      <!-- 2. Order / payment -->
+      <!-- 2. Order -->
       <div class="screen">
-        <div class="statusbar"><span>9:42</span><span class="ic"><svg><use href="#i-sig"/></svg><svg><use href="#i-wifi"/></svg><svg><use href="#i-batt"/></svg></span></div>
-        <div class="appbar plain"><div class="htitle">Оформление заказа</div><div class="burger" style="margin-left:auto"><i></i><i></i><i></i></div></div>
+        <div class="statusbar"><span>9:41</span><span class="ic"><svg><use href="#i-sig"/></svg><svg><use href="#i-wifi"/></svg><svg><use href="#i-batt"/></svg></span></div>
+        <div class="tophead"><div class="burger"><i></i><i></i><i></i></div></div>
         <div class="body">
-          <div class="order-item">
-            <div class="ic"><svg><use href="#i-heart"/></svg></div>
-            <div><b>Женское здоровье</b></div>
-            <div class="pr">5 990 ₽</div>
-          </div>
+          <h2 class="h2s">Оформление заказа</h2>
+          <div style="height:12px"></div>
+          <div class="order-item"><b>Женское здоровье</b><span class="pr">5 990 ₽</span></div>
           <div class="sect-h">Оплата</div>
           <div class="pay-row on"><div class="pic card"><svg><use href="#i-card"/></svg></div><div class="pm"><b>Банковская карта</b><span>Платите привычной картой</span></div><div class="radio"></div></div>
-          <div class="pay-row"><div class="pic ya">Я</div><div class="pm"><b>Яндекс Пэй</b><span>Оплата в один клик</span></div><div class="radio"></div></div>
-          <div class="pay-row"><div class="pic split">С</div><div class="pm"><b>Яндекс Сплит</b><span>Оплата частями на 2–6 месяцев</span></div><div class="radio"></div></div>
+          <div class="pay-row"><div class="pic fast"><svg><use href="#i-bolt"/></svg></div><div class="pm"><b>Быстрая оплата</b><span>Оплата в один клик</span></div><div class="radio"></div></div>
+          <div class="pay-row"><div class="pic part"><svg><use href="#i-split"/></svg></div><div class="pm"><b>Оплата частями</b><span>На 2–6 месяцев</span></div><div class="radio"></div></div>
           <div class="sect-h" style="margin-top:12px">Итого</div>
-          <div class="promo"><input placeholder="Промокод" readonly><span class="ap">Применить</span></div>
+          <div class="promo"><span class="ph">Промокод</span><span class="ap">Применить</span></div>
           <div class="order-list">
             <div class="ol">Анализ крови</div>
             <div class="ol">Консультация врача — эндокринолога-диетолога 30 минут</div>
             <div class="order-total"><span class="l">Сумма</span><span class="v">5 990 ₽</span></div>
           </div>
-          <div class="bottom"><button class="btn" onclick="next()"><svg><use href="#i-card"/></svg>Оформить заказ за 5 990 ₽</button></div>
+          <div class="bottom"><button class="btn" onclick="next()">Оформить заказ — 5 990 ₽</button></div>
         </div>
       </div>
 
-      <!-- 3. Login / registration -->
-      <div class="screen">
-        <div class="statusbar"><span>9:43</span><span class="ic"><svg><use href="#i-sig"/></svg><svg><use href="#i-wifi"/></svg><svg><use href="#i-batt"/></svg></span></div>
-        <div class="appbar plain"><div class="wm-logo"><svg><use href="#pulse"/></svg></div></div>
-        <div class="body">
-          <div class="auth-illu"><svg><use href="#i-user"/></svg></div>
-          <div class="h2s" style="text-align:center">Вход в личный кабинет</div>
-          <div class="sub" style="text-align:center">Активация прошла успешно. Войдите или зарегистрируйтесь, чтобы отслеживать заказ и результаты.</div>
-          <div class="auth-btn yid" onclick="next()"><span class="yb">Я</span>Войти через Яндекс ID</div>
-          <div class="auth-divider">или по e-mail и телефону</div>
-          <div class="field"><svg class="fic"><use href="#i-phone"/></svg><div class="fv"><span class="fl">Телефон</span><span class="ft">+7 999 123-45-67</span></div></div>
-          <div class="field"><svg class="fic"><use href="#i-mail"/></svg><div class="fv"><span class="fl">E-mail</span><span class="ft">nikita@mail.ru</span></div></div>
-          <div class="bottom"><button class="btn" onclick="next()">Продолжить<svg><use href="#i-arrow"/></svg></button></div>
-        </div>
-      </div>
-
-      <!-- 4. Success: payment done -->
-      <div class="screen">
-        <div class="statusbar"><span>9:44</span><span class="ic"><svg><use href="#i-sig"/></svg><svg><use href="#i-wifi"/></svg><svg><use href="#i-batt"/></svg></span></div>
-        <div class="appbar plain"><div class="wm-logo"><svg><use href="#pulse"/></svg></div><div class="burger" style="margin-left:auto"><i></i><i></i><i></i></div></div>
-        <div class="body">
-          <div class="succ-frame">
-            <div class="sf-top"><span class="chip-ok"><svg><use href="#i-check"/></svg>Оплата прошла</span></div>
-            <div class="succ-illu"><svg><use href="#i-drop"/></svg></div>
-            <h2>Следующий шаг — сдача крови</h2>
-            <p>Вы можете сдать кровь дома или в офисе в удобное для себя время.</p>
-            <button class="btn" onclick="next()"><svg><use href="#i-vial"/></svg>Записаться на сдачу крови</button>
+      <!-- 3. Auth -->
+      <div class="screen s-auth">
+        <div class="statusbar"><span>9:41</span><span class="ic"><svg><use href="#i-sig"/></svg><svg><use href="#i-wifi"/></svg><svg><use href="#i-batt"/></svg></span></div>
+        <div class="body" style="justify-content:center;overflow:hidden;padding:0">
+          <div class="auth-modal">
+            <div class="auth-head"><h3>Авторизоваться</h3><span class="auth-x">✕</span></div>
+            <p class="auth-sub">Пожалуйста, введите свой номер телефона или email, указанный при регистрации</p>
+            <div class="auth-field"><span class="lb">Ваш email или номер телефона</span></div>
+            <div class="auth-btn dis">Войти</div>
+            <div class="auth-btn yid" onclick="next()"><span class="yb">ID</span>Войти через Яндекс ID</div>
           </div>
-          <div class="bottom" style="padding-top:10px"><div class="hint">Если не записаться сейчас — с записью поможет консьерж</div></div>
+        </div>
+      </div>
+
+      <!-- 4. Payment done — next step -->
+      <div class="screen">
+        <div class="statusbar"><span>9:41</span><span class="ic"><svg><use href="#i-sig"/></svg><svg><use href="#i-wifi"/></svg><svg><use href="#i-batt"/></svg></span></div>
+        <div class="thanks">
+          <span class="chip-ok"><svg><use href="#i-check"/></svg>Оплата прошла</span>
+          <h2>Следующий шаг —<br>сдача крови</h2>
+          <p>Сдать можно в лаборатории рядом с домом в удобное для себя время</p>
+          <button class="btn" onclick="next()">Записаться на сдачу крови</button>
+          <div class="bottom" style="margin-top:16px;padding:0"><div class="hint">Не хотите заполнять сами? Консьерж партнёра оформит заявку за вас — шаг 6</div></div>
         </div>
       </div>
 
       <!-- 5. Blood draw form -->
       <div class="screen">
-        <div class="statusbar"><span>9:45</span><span class="ic"><svg><use href="#i-sig"/></svg><svg><use href="#i-wifi"/></svg><svg><use href="#i-batt"/></svg></span></div>
-        <div class="appbar plain"><div class="wm-logo"><svg><use href="#pulse"/></svg></div><div class="burger" style="margin-left:auto"><i></i><i></i><i></i></div></div>
+        <div class="statusbar"><span>9:41</span><span class="ic"><svg><use href="#i-sig"/></svg><svg><use href="#i-wifi"/></svg><svg><use href="#i-batt"/></svg></span></div>
+        <div class="tophead"><div class="av">НС</div></div>
         <div class="body">
-          <div class="h2s">Оставьте заявку на сдачу крови</div>
-          <div class="sub">Nikita, менеджер свяжется с вами после отправки заявки.</div>
-          <div class="field"><div class="fv"><span class="fl">Место сдачи анализа</span><span class="ft">Посещение лаборатории</span></div><svg class="chev"><use href="#i-chevd"/></svg></div>
+          <h2 class="h2s">Заявка на сдачу крови</h2>
+          <p class="sub">Никита, менеджер свяжется с вами после отправки заявки</p>
           <div class="row2">
-            <div class="field"><div class="fv"><span class="fl">Пол</span><span class="ft">Мужской</span></div><svg class="chev"><use href="#i-chevd"/></svg></div>
-            <div class="field"><div class="fv"><span class="fl">Дата рождения</span><span class="ft">03.11.2000</span></div><svg class="fic" style="color:var(--muted-l)"><use href="#i-cal"/></svg></div>
+            <div class="fld"><span class="lb">Пол</span><b>Мужской</b></div>
+            <div class="fld"><span class="lb">Дата рождения</span><b>03.11.2000</b></div>
           </div>
-          <div class="field"><div class="fv"><span class="fl">Регион</span><span class="ft">Москва</span></div><svg class="chev"><use href="#i-chevd"/></svg></div>
-          <div class="field"><div class="fv"><span class="fl">Лаборатория</span><span class="ft">Медси</span></div><svg class="chev"><use href="#i-chevd"/></svg></div>
-          <div class="field"><div class="fv"><span class="fl">Филиал</span><span class="ft">м. Парк Культуры, Зубовский б-р, 22/39</span></div><svg class="chev"><use href="#i-chevd"/></svg></div>
-          <div class="field" style="min-height:64px;align-items:stretch;padding:0;overflow:hidden;position:relative">
-            <div style="position:absolute;inset:0;background:linear-gradient(120deg,#dbeef7,#eef6fb)"></div>
-            <div style="position:relative;margin:auto;display:flex;align-items:center;gap:7px;background:#fff;border-radius:14px;padding:6px 12px;font-size:11px;font-weight:600;box-shadow:0 2px 8px rgba(5,19,26,.12)"><svg style="width:14px;height:14px;color:var(--blue)"><use href="#i-map"/></svg>Открыть карту</div>
+          <div class="fld"><span class="lb">Лаборатория</span><b>Медси</b></div>
+          <div class="fld"><span class="lb">Филиал</span><b>м. Парк Культуры, Зубовский б-р, 22/39</b></div>
+          <div class="map">
+            <svg class="bg" viewBox="0 0 280 82" preserveAspectRatio="none">
+              <rect width="280" height="82" fill="#F1F4F6"/>
+              <path d="M-5 58 L70 50 L145 62 L285 42" stroke="#fff" stroke-width="9" fill="none"/>
+              <path d="M58 -5 L74 87" stroke="#fff" stroke-width="6"/>
+              <path d="M185 -5 L165 87" stroke="#fff" stroke-width="11"/>
+              <path d="M-5 20 L285 13" stroke="#fff" stroke-width="5"/>
+              <ellipse cx="235" cy="66" rx="34" ry="16" fill="#D6E9DE"/>
+              <ellipse cx="30" cy="12" rx="26" ry="12" fill="#D6E9DE"/>
+            </svg>
+            <span class="open"><svg><use href="#i-pin"/></svg>Открыть карту</span>
+            <span class="wm">Карты</span>
           </div>
-          <div class="field" style="margin-top:10px"><div class="fv"><span class="fl">Дата визита</span><span class="ft">17.07.2026</span></div><svg class="fic" style="color:var(--muted-l)"><use href="#i-cal"/></svg></div>
-          <div class="field empty" style="min-height:60px;align-items:flex-start;padding-top:10px"><div class="fv"><span class="ft">Комментарий (можно указать другие пожелания)</span></div></div>
-          <label class="consent"><span class="cb"><svg><use href="#i-check"/></svg></span><span>Согласен с <u>условиями выезда</u>, <u>обработкой персональных данных</u> и получением информационных рассылок.</span></label>
-          <div class="bottom"><button class="btn" onclick="next()">Оставить заявку</button></div>
+          <div class="row2">
+            <div class="fld"><span class="lb">Дата визита</span><b>17 июля 2026</b></div>
+            <div class="fld"><span class="lb">Режим работы</span><b>Пн–Вс 8:00–13:00</b></div>
+          </div>
+          <div class="bottom"><button class="btn" onclick="go(6)">Оставить заявку</button></div>
         </div>
       </div>
 
-      <!-- 6. Application created -->
+      <!-- 6. Booking via concierge (alternative branch) -->
       <div class="screen">
-        <div class="statusbar"><span>9:46</span><span class="ic"><svg><use href="#i-sig"/></svg><svg><use href="#i-wifi"/></svg><svg><use href="#i-batt"/></svg></span></div>
-        <div class="appbar plain"><div class="wm-logo"><svg><use href="#pulse"/></svg></div></div>
-        <div class="body">
-          <div class="done-block">
-            <div class="done-ring"><svg><use href="#i-check"/></svg></div>
-            <h2>Заявка создана!</h2>
-            <div class="p">Подтверждение придёт по СМС и в личном кабинете.</div>
-            <div class="kv">
-              <div class="r"><span class="k">Адрес</span><span class="v">м. Парк Культуры, Зубовский бульвар, д. 22/39</span></div>
-              <div class="r"><span class="k">Дата посещения</span><span class="v">17 июля 2026 г.</span></div>
-              <div class="r"><span class="k">Режим работы</span><span class="v">Пн–Вс 8:00–13:00</span></div>
-            </div>
-            <div class="prep">
-              <h4>Рекомендация по подготовке к сдаче крови</h4>
-              <ol>
-                <li>Возьмите с собой паспорт</li>
-                <li>Забор крови выполняется строго натощак</li>
-                <li>За 48 часов откажитесь от алкоголя и интенсивных тренировок</li>
-                <li>За день до процедуры откажитесь от жирной пищи</li>
-                <li>Утром перед взятием крови обойдитесь без кофе и чая</li>
-              </ol>
-            </div>
+        <div class="statusbar"><span>9:41</span><span class="ic"><svg><use href="#i-sig"/></svg><svg><use href="#i-wifi"/></svg><svg><use href="#i-batt"/></svg></span></div>
+        <div class="chat-head">
+          <div class="ava"><svg><use href="#i-user"/></svg></div>
+          <div class="nm"><b>Консьерж партнёра</b><span>на связи</span></div>
+        </div>
+        <div class="chat">
+          <div class="daydiv">Альтернатива форме на сайте</div>
+          <div class="bubble out">Не хочу заполнять форму сам<span class="tm">9:41</span></div>
+          <div class="bubble in">Без проблем, оформлю заявку за вас. Подскажите удобную лабораторию и дату?<span class="tm">9:41</span></div>
+          <div class="bubble out">Медси, 17 июля<span class="tm">9:42</span></div>
+          <div class="bubble in">Готово, заявка создана. Подтверждение придёт по СМС и в личном кабинете.<span class="tm">9:42</span></div>
+        </div>
+        <div class="composer"><div class="inp">Сообщение…</div><div class="snd"><svg><use href="#i-send"/></svg></div></div>
+      </div>
+
+      <!-- 7. Application created -->
+      <div class="screen">
+        <div class="statusbar"><span>9:41</span><span class="ic"><svg><use href="#i-sig"/></svg><svg><use href="#i-wifi"/></svg><svg><use href="#i-batt"/></svg></span></div>
+        <div class="thanks">
+          <div class="ok-ring"><svg><use href="#i-check"/></svg></div>
+          <h2>Заявка создана!</h2>
+          <p>Подтверждение придёт по СМС и в личном кабинете</p>
+          <div class="kv-card">
+            <div class="k">Адрес</div>м. Парк Культуры, Зубовский бульвар, 22/39
+            <div class="k">Дата посещения</div>17 июля 2026 г.
+            <div class="k">Режим работы</div>Пн–Вс 8:00–13:00
           </div>
-          <div class="bottom"><button class="btn" onclick="next()">В личный кабинет<svg><use href="#i-arrow"/></svg></button></div>
+          <button class="btn" onclick="next()">В личный кабинет</button>
         </div>
       </div>
 
-      <!-- 7. LK: awaiting confirmation -->
+      <!-- 8. LK: awaiting confirmation -->
       <div class="screen">
-        <div class="statusbar"><span>9:47</span><span class="ic"><svg><use href="#i-sig"/></svg><svg><use href="#i-wifi"/></svg><svg><use href="#i-batt"/></svg></span></div>
-        <div class="appbar plain"><div class="wm-logo"><svg><use href="#pulse"/></svg></div><div class="burger" style="margin-left:auto"><i></i><i></i><i></i></div></div>
+        <div class="statusbar"><span>9:41</span><span class="ic"><svg><use href="#i-sig"/></svg><svg><use href="#i-wifi"/></svg><svg><use href="#i-batt"/></svg></span></div>
+        <div class="tophead"><div class="av">НС</div></div>
         <div class="body">
-          <div class="lk-hi">Добро пожаловать, <span>Nikita</span></div>
-          <div class="lk-chip">#28 Женское здоровье <svg class="rf" style="width:14px;height:14px"><use href="#i-chevd"/></svg></div>
+          <div class="lk-hi">Добро пожаловать, <span>Никита</span></div>
+          <div class="lk-chip">#28 Женское здоровье ▾</div>
           <div class="points"><div class="pi"><svg><use href="#i-gift"/></svg></div><div><b>У вас 0 баллов</b><span>Оплачивайте до 30% заказа баллами</span></div></div>
-          <div class="status-card">
-            <span class="st-flag red"><svg><use href="#i-info"/></svg>Ожидает подтверждения</span>
-            <div class="sc-h">Запись на сдачу крови</div>
-            <div class="sc-d">Заявка на забор крови ожидает подтверждения менеджера.</div>
-            <div class="sc-box">
-              <b>Лаборатория Медси</b><br>
-              <span class="k">Адрес:</span> м. Парк Культуры, Зубовский бульвар, д. 22/39<br>
-              <span class="k">Дата визита:</span> 17 июля 2026 г.<br>
-              <span class="k">Режим работы:</span> Пн–Вс 8:00–13:00
-            </div>
-            <div class="sc-links"><span class="link">Отменить запись</span></div>
+          <div class="lk-card">
+            <span class="st-flag red"><svg><use href="#i-clock"/></svg>Ожидает подтверждения</span>
+            <div class="h">Запись на сдачу крови</div>
+            <div class="d">Заявка на забор крови ожидает подтверждения менеджера</div>
+            <div class="kv"><b>Лаборатория Медси</b><br>м. Парк Культуры, Зубовский б-р, 22/39<br>Дата визита: 17 июля 2026 г.<br>Режим работы: Пн–Вс 8:00–13:00</div>
+            <div class="links"><span class="link">Отменить запись</span></div>
           </div>
-          <div class="bottom" style="padding-top:6px"><div class="hint">Ждём подтверждения лаборатории</div></div>
         </div>
       </div>
 
-      <!-- 8. LK: confirmed -->
+      <!-- 9. LK: confirmed + recommendations -->
       <div class="screen">
-        <div class="statusbar"><span>10:05</span><span class="ic"><svg><use href="#i-sig"/></svg><svg><use href="#i-wifi"/></svg><svg><use href="#i-batt"/></svg></span></div>
-        <div class="appbar plain"><div class="wm-logo"><svg><use href="#pulse"/></svg></div><div class="burger" style="margin-left:auto"><i></i><i></i><i></i></div></div>
+        <div class="statusbar"><span>9:41</span><span class="ic"><svg><use href="#i-sig"/></svg><svg><use href="#i-wifi"/></svg><svg><use href="#i-batt"/></svg></span></div>
+        <div class="tophead"><div class="av">НС</div></div>
         <div class="body">
-          <div class="lk-hi">Добро пожаловать, <span>Nikita</span></div>
-          <div class="lk-chip">#28 Женское здоровье <svg class="rf" style="width:14px;height:14px"><use href="#i-chevd"/></svg></div>
-          <div class="points"><div class="pi"><svg><use href="#i-gift"/></svg></div><div><b>У вас 0 баллов</b><span>Оплачивайте до 30% заказа баллами</span></div></div>
-          <div class="status-card">
+          <div class="lk-hi">Добро пожаловать, <span>Никита</span></div>
+          <div class="lk-chip">#28 Женское здоровье ▾</div>
+          <div class="lk-card">
             <span class="st-flag green"><svg><use href="#i-check"/></svg>Подтверждено</span>
-            <div class="sc-h">Запись на сдачу крови</div>
-            <div class="sc-d">Забор крови подтверждён.</div>
-            <div class="sc-box">
-              <b>Лаборатория Медси</b><br>
-              <span class="k">Адрес:</span> м. Парк Культуры, Зубовский бульвар, д. 22/39<br>
-              <span class="k">Дата:</span> 17.07.2026
-            </div>
-            <div class="sc-links"><span class="link">Отменить запись</span></div>
+            <div class="h">Запись на сдачу крови</div>
+            <div class="d">Забор крови подтверждён</div>
+            <div class="kv"><b>Лаборатория Медси</b><br>Адрес: м. Парк Культуры, Зубовский бульвар, д. 22/39<br>Дата: 17.07.2026</div>
           </div>
-          <div class="prep" style="background:#F6FAFC">
-            <h4>Рекомендации по подготовке</h4>
-            <ol>
+          <div class="rec-card">
+            <div class="rec-title">Рекомендации по подготовке<br>к сдаче крови</div>
+            <ol class="rec-list">
               <li>Возьмите с собой паспорт</li>
-              <li>Забор крови строго натощак</li>
-              <li>За 48 часов без алкоголя и нагрузок</li>
+              <li>Забор крови выполняется строго натощак</li>
+              <li>За 48 часов откажитесь от алкогольных напитков и интенсивных тренировок</li>
+              <li>За день до процедуры откажитесь от жирной пищи</li>
+              <li>Утром перед взятием крови обойдитесь без кофе и чая</li>
+              <li>За полтора часа до взятия биоматериала выпейте больше чистой воды и воздержитесь от курения</li>
+              <li>В день процедуры убедитесь, что не чувствуете недомогания или симптомов простуды</li>
             </ol>
           </div>
+          <div style="margin:12px 0 6px"><span class="link">Отменить запись</span></div>
         </div>
       </div>
 
-      <!-- 9. LK: awaiting results -->
+      <!-- 10. Lab rating -->
       <div class="screen">
-        <div class="statusbar"><span>09:50</span><span class="ic"><svg><use href="#i-sig"/></svg><svg><use href="#i-wifi"/></svg><svg><use href="#i-batt"/></svg></span></div>
-        <div class="appbar plain"><div class="wm-logo"><svg><use href="#pulse"/></svg></div><div class="burger" style="margin-left:auto"><i></i><i></i><i></i></div></div>
+        <div class="statusbar"><span>9:41</span><span class="ic"><svg><use href="#i-sig"/></svg><svg><use href="#i-wifi"/></svg><svg><use href="#i-batt"/></svg></span></div>
+        <div class="tophead"><div class="av">НС</div></div>
         <div class="body">
-          <div class="lk-hi">Добро пожаловать, <span>Nikita</span></div>
-          <div class="lk-chip">#28 Женское здоровье <svg class="rf" style="width:14px;height:14px"><use href="#i-chevd"/></svg></div>
-          <div class="points"><div class="pi"><svg><use href="#i-gift"/></svg></div><div><b>У вас 0 баллов</b><span>Оплачивайте до 30% заказа баллами</span></div></div>
-          <div class="status-card">
-            <span class="st-flag orange"><svg><use href="#i-clock"/></svg>Ожидаются результаты</span>
-            <div class="sc-h">Кровь сдана</div>
-            <div class="sc-d">Лаборатория приняла образец. Результаты обычно готовятся 2–3 дня — пришлём СМС и PDF на почту.</div>
-            <div class="sc-box"><span class="k">Чекап:</span> #28 Женское здоровье<br><span class="k">Сдано:</span> 17.07.2026</div>
+          <div class="lk-hi">Добро пожаловать, <span>Никита</span></div>
+          <div class="lk-chip">#28 Женское здоровье ▾</div>
+          <div class="lk-card">
+            <span class="st-flag green"><svg><use href="#i-check"/></svg>Готово</span>
+            <div class="h">Результаты анализов крови</div>
+            <div class="d">Ваш анализ крови из лаборатории</div>
           </div>
-          <div class="bottom" style="padding-top:6px"><div class="hint">После готовности результаты появятся в кабинете</div></div>
         </div>
-      </div>
-
-      <!-- 10. Rating sheet -->
-      <div class="screen">
-        <div class="statusbar"><span>16:24</span><span class="ic"><svg><use href="#i-sig"/></svg><svg><use href="#i-wifi"/></svg><svg><use href="#i-batt"/></svg></span></div>
-        <div class="appbar plain" style="opacity:.4"><div class="wm-logo"><svg><use href="#pulse"/></svg></div></div>
-        <div class="body" style="opacity:.35;overflow:hidden"><div class="lk-hi">Добро пожаловать, <span>Nikita</span></div><div class="lk-chip">#28 Женское здоровье</div></div>
-        <div class="sheet-dim">
+        <div class="dim">
           <div class="sheet">
             <div class="grab"></div>
             <h3>Оцените лабораторию</h3>
-            <div class="sh-sub">Мы дорожим вашим мнением и просим оценить процедуру забора крови и работу медицинского персонала.</div>
-            <div class="rate-row"><span class="rl">Общая оценка</span><span class="stars"><svg class="on"><use href="#i-star"/></svg><svg class="on"><use href="#i-star"/></svg><svg class="on"><use href="#i-star"/></svg><svg class="on"><use href="#i-star"/></svg><svg class="on"><use href="#i-star"/></svg></span></div>
-            <div class="rate-row"><span class="rl">Скорость обслуживания</span><span class="stars"><svg class="on"><use href="#i-star"/></svg><svg class="on"><use href="#i-star"/></svg><svg class="on"><use href="#i-star"/></svg><svg class="on"><use href="#i-star"/></svg><svg><use href="#i-star"/></svg></span></div>
-            <div class="rate-row"><span class="rl">Внешний вид медперсонала</span><span class="stars"><svg class="on"><use href="#i-star"/></svg><svg class="on"><use href="#i-star"/></svg><svg class="on"><use href="#i-star"/></svg><svg class="on"><use href="#i-star"/></svg><svg class="on"><use href="#i-star"/></svg></span></div>
-            <div class="rate-row"><span class="rl">Общее впечатление о процедуре</span><span class="stars"><svg class="on"><use href="#i-star"/></svg><svg class="on"><use href="#i-star"/></svg><svg class="on"><use href="#i-star"/></svg><svg class="on"><use href="#i-star"/></svg><svg><use href="#i-star"/></svg></span></div>
-            <div class="sh-comment">Поделитесь впечатлением…</div>
+            <p>Как прошла сдача крови в Медси?</p>
+            <div class="stars"><svg><use href="#i-star"/></svg><svg><use href="#i-star"/></svg><svg><use href="#i-star"/></svg><svg><use href="#i-star"/></svg><svg><use href="#i-star"/></svg></div>
             <button class="btn" onclick="next()">Отправить оценку</button>
-            <div style="text-align:center;margin-top:10px"><span class="link" style="color:var(--muted-l)" onclick="next()">Пропустить</span></div>
+            <div><span class="skip" onclick="next()">Пропустить</span></div>
           </div>
         </div>
       </div>
 
-      <!-- 11. Results (checkup tab) -->
+      <!-- 11. LK: results + indicators (screenshot 3) -->
       <div class="screen">
-        <div class="statusbar"><span>10:10</span><span class="ic"><svg><use href="#i-sig"/></svg><svg><use href="#i-wifi"/></svg><svg><use href="#i-batt"/></svg></span></div>
-        <div class="appbar plain"><div class="htitle">Результаты анализов крови</div></div>
+        <div class="statusbar"><span>9:41</span><span class="ic"><svg><use href="#i-sig"/></svg><svg><use href="#i-wifi"/></svg><svg><use href="#i-batt"/></svg></span></div>
+        <div class="tophead"><div class="burger"><i></i><i></i><i></i></div></div>
         <div class="body">
-          <div class="sub">Оцените ваш прогресс по результатам анализов крови.</div>
-          <div class="seg"><span class="on">Чекапы</span><span onclick="go(12)">Прогресс</span></div>
-          <label class="hide-opt"><span class="cb"></span>Скрыть оптимальные</label>
-          <div class="cap-date">Чекап №5 <span>17.07.2026</span></div>
-          <div class="metric" onclick="go(11)">
-            <div class="mt"><span class="mn">Эстрадиол (F)</span><span class="pill green">Оптимальный</span></div>
-            <div class="ref">Референсное значение лаборатории: 82.2 – 422.2 пмоль/л</div>
-            <div class="val">250 <small>пмоль/л</small></div>
-            <div class="scale"><span class="pt" style="left:44%"></span></div>
-            <div class="scale-lbl"><span>Низкий</span><span>Высокий</span></div>
+          <div class="lk-card">
+            <span class="st-flag green"><svg><use href="#i-check"/></svg>Готово</span>
+            <div class="h">Результаты анализов крови</div>
+            <div class="d">Ваш анализ крови из лаборатории</div>
+            <div style="margin-top:11px"><span class="pilllink">Скачать PDF</span></div>
           </div>
-          <div class="metric" onclick="go(11)">
-            <div class="mt"><span class="mn">ГСПГ (Глобулин, связывающий половые гормоны)</span><span class="pill blue">Критично низкий</span></div>
-            <div class="ref">Референсное значение лаборатории: 14.7 – 122.5 нмоль/л</div>
-            <div class="val">9 <small>нмоль/л</small></div>
-            <div class="scale"><span class="pt" style="left:8%"></span></div>
-            <div class="scale-lbl"><span>Низкий</span><span>Высокий</span></div>
+          <div class="res-wrap">
+            <div class="rw-t">Результаты анализов крови</div>
+            <div class="rw-s">Оцените ваш прогресс по результатам анализов крови.</div>
+            <div class="metric plain">
+              <div class="top"><span class="nm">ГСПГ (Глобулин связывающий половые гормоны)</span><span class="pill blue">Критично низкий</span></div>
+              <div class="ref">Референсное значение лаборатории 14.7 - 122.5 нмоль/л</div>
+              <div class="val">1 нмоль/л</div>
+              <div class="scale"><span class="pt" style="left:4%"></span></div>
+              <div class="scale-lbl"><span>Низкий</span><span>Высокий</span></div>
+            </div>
+            <div class="metric plain">
+              <div class="top"><span class="nm">Тестостерон свободный</span><span class="pill red">Критично высокий</span></div>
+              <div class="ref">Референсное значение лаборатории 0.0045 - 0.0194 нмоль/л</div>
+              <div class="val">1 нмоль/л</div>
+              <div class="scale"><span class="pt" style="left:96%"></span></div>
+              <div class="scale-lbl"><span>Низкий</span><span>Высокий</span></div>
+            </div>
+            <span class="pilllink" onclick="next()">Смотреть все параметры</span>
           </div>
-          <div class="metric" onclick="go(11)">
-            <div class="mt"><span class="mn">Тестостерон свободный</span><span class="pill red">Критично высокий</span></div>
-            <div class="ref">Референсное значение лаборатории: 0.0045 – 0.0194 нмоль/л</div>
-            <div class="val">0.031 <small>нмоль/л</small></div>
-            <div class="scale"><span class="pt" style="left:92%"></span></div>
-            <div class="scale-lbl"><span>Низкий</span><span>Высокий</span></div>
-          </div>
-          <div class="bottom"><button class="btn ghost" onclick="next()">Открыть показатель<svg><use href="#i-arrow"/></svg></button></div>
         </div>
       </div>
 
-      <!-- 12. Parameter detail (Сейчас / Динамика) -->
-      <div class="screen" id="scr-pd">
-        <div class="statusbar"><span>10:11</span><span class="ic"><svg><use href="#i-sig"/></svg><svg><use href="#i-wifi"/></svg><svg><use href="#i-batt"/></svg></span></div>
-        <div class="appbar plain" style="border-bottom:1px solid #eef3f6;padding-bottom:10px"><div class="htitle" style="font-size:14px;font-weight:500;color:var(--muted)">ФСГ (Фолликулостимулирующий гормон)</div><svg class="x" onclick="prev()"><use href="#i-x"/></svg></div>
+      <!-- 12. Results: checkups & progress -->
+      <div class="screen">
+        <div class="statusbar"><span>9:41</span><span class="ic"><svg><use href="#i-sig"/></svg><svg><use href="#i-wifi"/></svg><svg><use href="#i-batt"/></svg></span></div>
+        <div class="tophead"><div class="burger"><i></i><i></i><i></i></div></div>
         <div class="body">
-          <div class="h2s">Результат параметра</div>
-          <div class="pd-tabs"><span class="on" data-pd="0" onclick="pdTab(0)">Сейчас</span><span data-pd="1" onclick="pdTab(1)">Динамика</span></div>
+          <h2 class="h2s">Результаты анализов крови</h2>
+          <p class="sub">Оцените ваш прогресс по результатам анализов крови.</p>
+          <div class="seg"><span class="on">Чекапы</span><span>Прогресс</span></div>
+          <div class="hide-opt"><span class="cb"></span>скрыть оптимальные</div>
+          <div class="checkup-row"><div><b>Чекап №5</b><span class="dt">17.07.2026</span></div><span class="chev-c">︿</span></div>
+          <div class="metric" onclick="next()">
+            <div class="top"><span class="nm">Эстрадиол (F)</span><span class="pill green">Оптимальный</span></div>
+            <div class="ref">Референсное значение лаборатории 82.2 - 422.2 пмоль/л</div>
+            <div class="val">1000 пмоль/л</div>
+            <div class="scale"><span class="pt" style="left:50%"></span></div>
+            <div class="scale-lbl"><span>Низкий</span><span>Высокий</span></div>
+            <div style="margin-top:9px"><span class="link">Смотреть параметр</span></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 13. Indicator: value now -->
+      <div class="screen" id="scr-pd">
+        <div class="statusbar"><span>9:41</span><span class="ic"><svg><use href="#i-sig"/></svg><svg><use href="#i-wifi"/></svg><svg><use href="#i-batt"/></svg></span></div>
+        <div class="pd-head"><span class="pd-name">ФСГ (Фолликулостимулирующий гормон) (F)</span><span class="pd-x" onclick="prev()">✕</span></div>
+        <div class="body">
+          <h2 class="h2s">Результат параметра</h2>
+          <div style="height:12px"></div>
+          <div class="seg" style="margin-bottom:16px"><span class="on" data-pd="0" onclick="pdTab(0)">Сейчас</span><span data-pd="1" onclick="pdTab(1)">Динамика</span></div>
           <!-- now -->
           <div class="stage on" id="pd-now">
-            <div class="pd-ref"><span class="rl">Референсное значение лаборатории<br>1.5 – 33.4 мМЕ/мл</span><span class="rv">8.2 мМЕ/мл</span></div>
-            <div class="scale"><span class="pt" style="left:26%"></span></div>
+            <div class="pd-ref-row"><div class="pd-ref">Референсное значение лаборатории<br>3.03 - 8.08 мМЕ/мл</div><span class="pd-i">i</span></div>
+            <div class="pd-val">1 мМЕ/мл</div>
+            <div class="scale"><span class="pt" style="left:13%"></span></div>
             <div class="scale-lbl"><span>Низкий</span><span>Высокий</span></div>
-            <div class="pd-block">
-              <h4>Функция в организме</h4>
-              <p>ФСГ вырабатывается в гипофизе и запускает рост фолликулов в яичниках, внутри которых созревают яйцеклетки. Его уровень закономерно меняется в течение цикла: растёт к первой фазе, даёт пик в середине (овуляция) и затем снижается.</p>
-            </div>
-            <div class="pd-block">
-              <h4>Что может значить пониженное значение?</h4>
-              <p>Низкий ФСГ обычно говорит о сниженной стимуляции со стороны гипофиза — например, на фоне приёма гормональных препаратов, повышенного пролактина, сильного стресса или дефицита веса.</p>
-            </div>
-            <div class="doc-cta">
-              <div class="di"><svg><use href="#i-doc"/></svg></div>
-              <div><b>Помочь разобраться?</b><span>Обсудите результат с врачом</span></div>
-            </div>
-            <div class="bottom"><button class="btn" onclick="next()">К прогрессу по чекапам<svg><use href="#i-arrow"/></svg></button></div>
+            <div class="pd-div"></div>
+            <h3 class="pd-h3">Функция в организме</h3>
+            <p class="pd-desc">ФСГ вырабатывается в гипофизе и запускает рост фолликулов в яичниках, внутри которых созревают яйцеклетки. Его уровень закономерно меняется в течение цикла: растёт к первой фазе, даёт пик в середине (овуляция) и затем снижается. Поэтому ФСГ всегда оценивают с учётом дня цикла.</p>
+            <h3 class="pd-h4">Что может значить пониженное значение?</h3>
+            <p class="pd-desc">Низкий ФСГ обычно говорит о сниженной стимуляции со стороны гипофиза. Так бывает на фоне приёма гормональных препаратов (например, оральных контрацептивов), при повышенном пролактине, а также при сильном стрессе, дефиците веса или интенсивных нагрузках, когда организм временно притормаживает репродуктивную функцию.</p>
+            <h3 class="pd-h4">Что может значить повышенное значение?</h3>
+            <p class="pd-desc">Высокий ФСГ в начале цикла чаще всего указывает на снижение овариального резерва: гипофизу приходится сильнее стимулировать яичники, чтобы получить ответ. Это естественно нарастает с возрастом и усиливается по мере приближения к менопаузе. Такой результат стоит обсудить с врачом, особенно при планировании беременности.</p>
+            <p class="pd-desc" style="margin-top:14px;padding-bottom:16px">Поможем разобраться, что значит именно ваш результат. Обсудить его можно с нашим врачом.</p>
           </div>
           <!-- dynamics -->
           <div class="stage" id="pd-dyn">
-            <div class="pd-ref"><span class="rl">Референсное значение лаборатории<br>1.5 – 33.4 мМЕ/мл</span><span class="rv">8.2 мМЕ/мл</span></div>
+            <div class="pd-ref-row"><div class="pd-ref">Референсное значение лаборатории<br>3.03 - 8.08 мМЕ/мл</div><div class="pd-val" style="margin:0">1 мМЕ/мл</div></div>
             <div class="pd-graph">
-              <svg viewBox="0 0 300 150">
-                <line x1="40" y1="10" x2="40" y2="120" stroke="#dbe6ec" stroke-width="1"/>
-                <line x1="40" y1="120" x2="290" y2="120" stroke="#dbe6ec" stroke-width="1"/>
-                <polyline points="60,95 130,60 200,52 260,80" fill="none" stroke="#1098D4" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
-                <circle cx="60" cy="95" r="4" fill="#1098D4"/><circle cx="130" cy="60" r="4" fill="#1098D4"/><circle cx="200" cy="52" r="4" fill="#1098D4"/><circle cx="260" cy="80" r="4" fill="#1098D4"/>
-                <text x="52" y="138" font-size="9" fill="#8fa3ad" font-family="Montserrat">17.03</text>
-                <text x="122" y="138" font-size="9" fill="#8fa3ad" font-family="Montserrat">07.05</text>
-                <text x="192" y="138" font-size="9" fill="#8fa3ad" font-family="Montserrat">11.06</text>
-                <text x="248" y="138" font-size="9" fill="#8fa3ad" font-family="Montserrat">17.07</text>
+              <svg viewBox="0 0 300 200" xmlns="http://www.w3.org/2000/svg">
+                <line x1="72" y1="12" x2="72" y2="172" stroke="#e2e8ec" stroke-width="1"/>
+                <line x1="72" y1="172" x2="292" y2="172" stroke="#e2e8ec" stroke-width="1"/>
+                <g fill="#9db0ba" font-size="7" text-anchor="end" font-family="Montserrat, sans-serif">
+                  <text x="67" y="22">Критично высокий</text><text x="67" y="42">Высокий</text><text x="67" y="62">Повышенный</text><text x="67" y="82">Оптимальный</text><text x="67" y="102">Пониженный</text><text x="67" y="122">Низкий</text><text x="67" y="142">Критично низкий</text><text x="67" y="162">Не определён</text>
+                </g>
+                <polyline points="105,100 160,42 215,42 270,100" fill="none" stroke="#1098D4" stroke-width="2" stroke-linejoin="round"/>
+                <g fill="#fff" stroke="#1098D4" stroke-width="2"><circle cx="105" cy="100" r="3.4"/><circle cx="160" cy="42" r="3.4"/><circle cx="215" cy="42" r="3.4"/><circle cx="270" cy="100" r="3.4"/></g>
+                <g fill="#9db0ba" font-size="8" text-anchor="middle" font-family="Montserrat, sans-serif"><text x="120" y="187">22.03.2026</text><text x="230" y="187">11.06.2026</text></g>
               </svg>
             </div>
-            <div class="pd-block"><p>Значение показателя по последним 4 чекапам. Пик пришёлся на июнь, к июлю уровень немного снизился.</p></div>
-            <div class="bottom"><button class="btn" onclick="next()">К прогрессу по чекапам<svg><use href="#i-arrow"/></svg></button></div>
           </div>
         </div>
       </div>
 
-      <!-- 13. Progress -->
+      <!-- 14. Hide optimal -->
       <div class="screen">
-        <div class="statusbar"><span>10:12</span><span class="ic"><svg><use href="#i-sig"/></svg><svg><use href="#i-wifi"/></svg><svg><use href="#i-batt"/></svg></span></div>
-        <div class="appbar plain"><div class="htitle">Результаты анализов крови</div></div>
+        <div class="statusbar"><span>9:41</span><span class="ic"><svg><use href="#i-sig"/></svg><svg><use href="#i-wifi"/></svg><svg><use href="#i-batt"/></svg></span></div>
+        <div class="tophead"><div class="burger"><i></i><i></i><i></i></div></div>
         <div class="body">
-          <div class="seg"><span onclick="go(10)">Чекапы</span><span class="on">Прогресс</span></div>
-          <label class="hide-opt"><span class="cb on"><svg><use href="#i-check"/></svg></span>Скрыть оптимальные</label>
-          <div class="prog-h">Прогресс по 5 чекапам<br>с 17.03.2026 по 17.07.2026</div>
-          <div class="prog-card">
-            <div class="pc-name">Щелочная фосфатаза</div>
-            <div class="prog-point">
-              <div class="pp-d">07.05.2026</div>
-              <div class="pp-v">72 <small style="font-size:11px;font-weight:500;color:var(--muted)">Ед/л</small></div>
-              <div class="pp-ref">Норма: 30 – 120</div>
-              <span class="pill green">Оптимальный</span>
-            </div>
-            <div class="prog-point">
-              <div class="pp-d">13.07.2026</div>
-              <div class="pp-v">18 <small style="font-size:11px;font-weight:500;color:var(--muted)">Ед/л</small></div>
-              <div class="pp-ref">Норма: 30 – 120</div>
-              <span class="pill blue">Критично низкий</span>
-            </div>
+          <h2 class="h2s">Результаты анализов крови</h2>
+          <p class="sub">Оцените ваш прогресс по результатам анализов крови.</p>
+          <div class="seg"><span class="on">Чекапы</span><span>Прогресс</span></div>
+          <div class="hide-opt"><span class="cb on"><svg><use href="#i-check"/></svg></span>скрыть оптимальные</div>
+          <div class="checkup-row"><div><b>Чекап №5</b><span class="dt">17.07.2026</span></div><span class="chev-c">︿</span></div>
+          <div class="metric">
+            <div class="top"><span class="nm">ГСПГ (Глобулин связывающий половые гормоны)</span><span class="pill blue">Критично низкий</span></div>
+            <div class="ref">Референсное значение лаборатории 14.7 - 122.5 нмоль/л</div>
+            <div class="val">1 нмоль/л</div>
+            <div class="scale"><span class="pt" style="left:4%"></span></div>
+            <div class="scale-lbl"><span>Низкий</span><span>Высокий</span></div>
           </div>
-          <div class="bottom"><button class="btn" onclick="next()">К консультации врача<svg><use href="#i-arrow"/></svg></button></div>
+          <div class="metric">
+            <div class="top"><span class="nm">Тестостерон свободный</span><span class="pill red">Критично высокий</span></div>
+            <div class="ref">Референсное значение лаборатории 0.0045 - 0.0194 нмоль/л</div>
+            <div class="val">1 нмоль/л</div>
+            <div class="scale"><span class="pt" style="left:96%"></span></div>
+            <div class="scale-lbl"><span>Низкий</span><span>Высокий</span></div>
+          </div>
         </div>
       </div>
 
-      <!-- 14. LK: consultation awaiting action -->
+      <!-- 15. LK: doctor proposal -->
       <div class="screen">
-        <div class="statusbar"><span>10:15</span><span class="ic"><svg><use href="#i-sig"/></svg><svg><use href="#i-wifi"/></svg><svg><use href="#i-batt"/></svg></span></div>
-        <div class="appbar plain"><div class="wm-logo"><svg><use href="#pulse"/></svg></div><div class="burger" style="margin-left:auto"><i></i><i></i><i></i></div></div>
+        <div class="statusbar"><span>9:41</span><span class="ic"><svg><use href="#i-sig"/></svg><svg><use href="#i-wifi"/></svg><svg><use href="#i-batt"/></svg></span></div>
+        <div class="tophead"><div class="av">НС</div></div>
         <div class="body">
-          <div class="lk-hi">Добро пожаловать, <span>Nikita</span></div>
-          <div class="lk-chip">#28 Женское здоровье <svg class="rf" style="width:14px;height:14px"><use href="#i-chevd"/></svg></div>
-          <div class="points"><div class="pi"><svg><use href="#i-gift"/></svg></div><div><b>У вас 0 баллов</b><span>Оплачивайте до 30% заказа баллами</span></div></div>
-          <div class="status-card">
+          <div class="lk-hi">Добро пожаловать, <span>Никита</span></div>
+          <div class="lk-chip">#28 Женское здоровье ▾</div>
+          <div class="lk-card">
             <span class="st-flag red"><svg><use href="#i-info"/></svg>Ожидает действия</span>
-            <div class="sc-h">Консультация врача — эндокринолога-диетолога 60 минут</div>
-            <div class="sc-d">Обсудите результаты анализов и получите персональные рекомендации врача.</div>
-            <div style="margin-top:12px"><button class="btn" onclick="next()"><svg><use href="#i-doc"/></svg>Записаться на консультацию</button></div>
+            <div class="h">Консультация врача — эндокринолога-диетолога 60 минут</div>
+            <div class="d">Обсудите результаты анализов и получите персональные рекомендации врача</div>
+            <div style="margin-top:14px"><button class="btn" onclick="next()">Записаться на консультацию</button></div>
           </div>
-          <div class="bottom" style="padding-top:6px"><div class="hint">Консультация входит в чекап «Женское здоровье»</div></div>
         </div>
       </div>
 
-      <!-- 15. Doctor booking -->
+      <!-- 16. Doctor booking -->
       <div class="screen">
-        <div class="statusbar"><span>10:16</span><span class="ic"><svg><use href="#i-sig"/></svg><svg><use href="#i-wifi"/></svg><svg><use href="#i-batt"/></svg></span></div>
-        <div class="appbar plain"><div class="back" onclick="prev()"><svg><use href="#i-arrow-l"/></svg></div><div class="htitle">Запись на консультацию</div></div>
+        <div class="statusbar"><span>9:41</span><span class="ic"><svg><use href="#i-sig"/></svg><svg><use href="#i-wifi"/></svg><svg><use href="#i-batt"/></svg></span></div>
+        <div class="tophead"><div class="av">НС</div></div>
         <div class="body">
-          <div class="sub">Время указано по Москве.</div>
+          <h2 class="h2s">Запись на консультацию</h2>
+          <p class="sub">Врач эндокринолог-диетолог, время указано по Москве</p>
           <div class="cap-h">Дата</div>
           <div class="date-chips">
-            <div class="date-chip on"><span>Чт</span><b>16</b><small>Июль</small></div>
-            <div class="date-chip"><span>Пт</span><b>17</b><small>Июль</small></div>
-            <div class="date-chip"><span>Сб</span><b>18</b><small>Июль</small></div>
-            <div class="date-chip"><span>Вс</span><b>19</b><small>Июль</small></div>
+            <div class="date-chip on">Чт<b>16</b>июль</div>
+            <div class="date-chip">Пт<b>17</b>июль</div>
+            <div class="date-chip">Сб<b>18</b>июль</div>
           </div>
-          <div class="cap-h mt">Время (Мск)</div>
+          <div class="cap-h mt">Время</div>
           <div class="slots">
             <div class="slot on">10:00 – 11:00</div>
             <div class="slot">11:00 – 12:00</div>
-            <div class="slot">12:00 – 13:00</div>
-            <div class="slot off">13:00 – 14:00</div>
             <div class="slot">14:00 – 15:00</div>
-            <div class="slot">15:00 – 16:00</div>
+            <div class="slot">17:00 – 18:00</div>
           </div>
           <div class="cap-h mt">Формат консультации</div>
-          <div class="fmt-row on"><svg><use href="#i-phone"/></svg>Телефонный звонок<div class="radio"></div></div>
-          <div class="fmt-row"><svg><use href="#i-video"/></svg>Видеозвонок<div class="radio"></div></div>
-          <div class="field empty" style="min-height:56px;align-items:flex-start;padding-top:10px;margin-top:8px"><div class="fv"><span class="ft">Добавить комментарий</span></div></div>
-          <div class="bottom"><button class="btn" onclick="next()">Записаться</button><div class="hint">Консультация продлится 60 минут</div></div>
+          <div class="fmt-row on">Телефонный звонок<span class="radio"></span></div>
+          <div class="fmt-row">Видеозвонок<span class="radio"></span></div>
+          <div class="bottom"><button class="btn" onclick="next()">Записаться</button></div>
         </div>
       </div>
 
-      <!-- 16. Doctor booking success -->
+      <!-- 17. Booking created -->
       <div class="screen">
-        <div class="statusbar"><span>10:17</span><span class="ic"><svg><use href="#i-sig"/></svg><svg><use href="#i-wifi"/></svg><svg><use href="#i-batt"/></svg></span></div>
-        <div class="appbar plain"><div class="wm-logo"><svg><use href="#pulse"/></svg></div></div>
-        <div class="body">
-          <div class="done-block">
-            <h2 style="margin-top:6px">Запись создана!</h2>
-            <div class="doc-ava" style="margin-top:14px">МБ<div class="ok"><svg><use href="#i-check"/></svg></div></div>
-            <div style="font-size:16px;font-weight:600">Мария Берлович</div>
-            <div class="p" style="margin-bottom:14px">Врач эндокринолог-диетолог</div>
-            <div class="kv">
-              <div class="r"><span class="k">Дата консультации</span><span class="v">16 июля 2026 г., 10:00 – 11:00 МСК</span></div>
-              <div class="r"><span class="k">Что дальше</span><span class="v">Врач свяжется с вами в назначенное время, ожидайте телефонный звонок</span></div>
-            </div>
+        <div class="statusbar"><span>9:41</span><span class="ic"><svg><use href="#i-sig"/></svg><svg><use href="#i-wifi"/></svg><svg><use href="#i-batt"/></svg></span></div>
+        <div class="thanks">
+          <h2 style="margin-bottom:16px">Запись создана!</h2>
+          <div class="doc-ava">МБ<div class="ok"><svg><use href="#i-check"/></svg></div></div>
+          <p style="margin-bottom:2px;font-size:15px;font-weight:600;color:var(--dark)">Мария Берлович</p>
+          <p style="margin-bottom:18px">врач эндокринолог-диетолог</p>
+          <div class="kv-card">
+            <div class="k">Дата консультации</div>16 июля 2026 г., 10:00–11:00 МСК
+            <div class="k">Что дальше</div>Врач свяжется с вами в назначенное время, ожидайте телефонный звонок
           </div>
-          <div class="bottom"><button class="btn" onclick="next()">Хорошо<svg><use href="#i-arrow"/></svg></button></div>
+          <button class="btn" onclick="next()">Хорошо</button>
         </div>
       </div>
 
-      <!-- 17. LK: consultation in progress -->
+      <!-- 18. LK: consultation scheduled -->
       <div class="screen">
-        <div class="statusbar"><span>10:18</span><span class="ic"><svg><use href="#i-sig"/></svg><svg><use href="#i-wifi"/></svg><svg><use href="#i-batt"/></svg></span></div>
-        <div class="appbar plain"><div class="wm-logo"><svg><use href="#pulse"/></svg></div><div class="burger" style="margin-left:auto"><i></i><i></i><i></i></div></div>
+        <div class="statusbar"><span>9:41</span><span class="ic"><svg><use href="#i-sig"/></svg><svg><use href="#i-wifi"/></svg><svg><use href="#i-batt"/></svg></span></div>
+        <div class="tophead"><div class="av">НС</div></div>
         <div class="body">
-          <div class="lk-hi">Добро пожаловать, <span>Nikita</span></div>
-          <div class="lk-chip">#28 Женское здоровье <svg class="rf" style="width:14px;height:14px"><use href="#i-chevd"/></svg></div>
-          <div class="points"><div class="pi"><svg><use href="#i-gift"/></svg></div><div><b>У вас 0 баллов</b><span>Оплачивайте до 30% заказа баллами</span></div></div>
-          <div class="status-card">
+          <div class="lk-hi">Добро пожаловать, <span>Никита</span></div>
+          <div class="lk-chip">#28 Женское здоровье ▾</div>
+          <div class="lk-card">
             <span class="st-flag orange"><svg><use href="#i-refresh"/></svg>В процессе</span>
-            <div class="sc-row">
+            <div class="drow">
               <div class="m">
-                <div class="sc-h">Консультация врача — эндокринолога-диетолога 60 минут</div>
-                <div class="sc-box">
-                  <b>16 июля 2026 г. в 10:00</b><br>
-                  Берлович Мария<br>
-                  <span class="k">Эндокринолог-диетолог</span><br>
-                  <span class="k">По мобильному телефону</span>
-                </div>
+                <div class="h">Консультация врача — эндокринолога-диетолога</div>
+                <div class="d">Обсудите результаты анализов и получите персональные рекомендации</div>
               </div>
               <div class="doc-thumb">МБ</div>
             </div>
-            <div class="sc-links"><span class="link">Изменить запись</span><span class="link">Отменить запись</span></div>
+            <div class="kv"><b>16 июля 2026 г. в 10:00</b><br>Берлович Мария, эндокринолог-диетолог<br>По мобильному телефону</div>
+            <div class="links"><span class="link">Изменить запись</span><span class="link">Отменить запись</span></div>
           </div>
-          <div class="bottom" style="padding-top:6px"><div class="hint">Флоу по UJM пройден полностью 🎉</div></div>
         </div>
       </div>
 
     </div>
   </div>
 </div>
-
 <div class="controls">
   <button class="ctrl" id="btnPrev" onclick="prev()" aria-label="Назад"><svg><use href="#i-arrow-l"/></svg></button>
-  <div class="stepnow">Шаг <b id="scrNum">1</b> из 17</div>
+  <div class="stepnow">Шаг <b id="scrNum">1</b> из 18</div>
   <button class="ctrl next" id="btnNext" onclick="next()" aria-label="Далее"><svg><use href="#i-arrow"/></svg></button>
 </div>
 <div class="caption" id="caption"></div>
@@ -844,50 +749,46 @@
 
 <script>
   var SCREENS = [
-    {stage:'Консьерж', cls:'st-consierge', title:'Чат с консьержем', cap:'Консьерж подбирает чекап и отправляет ссылку на оплату.'},
-    {stage:'Оплата', cls:'st-pay', title:'Оформление заказа', cap:'Экран оплаты: карта, Яндекс Пэй или Сплит. При успехе — активация заказа.'},
-    {stage:'Оплата', cls:'st-pay', title:'Вход / регистрация', cap:'Вход через Яндекс ID или e-mail/телефон. Новый клиент — регистрация.'},
-    {stage:'Оплата', cls:'st-pay', title:'Оплата прошла', cap:'Success-экран. Следующий шаг — записаться на сдачу крови.', fork:'развилка: оплата успешна'},
-    {stage:'Сдача крови', cls:'st-blood', title:'Заявка на сдачу крови', cap:'Сбор данных: место, лаборатория, филиал, дата визита.', fork:'если нажал «Записаться» (иначе — через консьержа)'},
-    {stage:'Сдача крови', cls:'st-blood', title:'Заявка создана', cap:'Заявка создана, клиент получает СМС и рекомендации по подготовке.'},
-    {stage:'Личный кабинет', cls:'st-lk', title:'Заявка ожидает подтверждения', cap:'В ЛК: заявка ожидает подтверждения лаборатории.'},
-    {stage:'Личный кабинет', cls:'st-lk', title:'Заявка подтверждена', cap:'Лаборатория подтвердила заявку. Забор крови подтверждён.', fork:'когда лаборатория подтвердит'},
-    {stage:'Личный кабинет', cls:'st-lk', title:'Ожидаются результаты', cap:'Пользователь сдал кровь — ожидаются результаты.', fork:'после сдачи крови'},
-    {stage:'Личный кабинет', cls:'st-lk', title:'Оценка лаборатории', cap:'Шторка с оценкой лаборатории (можно пропустить).'},
-    {stage:'Результаты', cls:'st-res', title:'Результаты анализов', cap:'Показатели чекапа со шкалами. Нажмите на карточку — детали.'},
-    {stage:'Результаты', cls:'st-res', title:'Детальный вид показателя', cap:'Функция в организме, отклонения, вкладка «Динамика» с графиком.'},
-    {stage:'Результаты', cls:'st-res', title:'Прогресс по чекапам', cap:'Динамика показателя по нескольким чекапам.'},
-    {stage:'Консультация', cls:'st-doc', title:'Консультация врача', cap:'В ЛК предложение записаться к врачу по результатам.'},
-    {stage:'Консультация', cls:'st-doc', title:'Запись на консультацию', cap:'Выбор даты со свободными слотами, времени и формата.', fork:'если решил записаться к врачу'},
-    {stage:'Консультация', cls:'st-doc', title:'Запись подтверждена', cap:'Запись к врачу создана. Врач свяжется в назначенное время.'},
-    {stage:'Консультация', cls:'st-doc', title:'Консультация в кабинете', cap:'Карточка консультации в ЛК: «В процессе». Финал флоу.'}
+    {stage:'Консьерж', title:'Чат с консьержем', cap:'Клиент пишет консьержу партнёра, тот подбирает чекап и отправляет ссылку на оплату.'},
+    {stage:'Оплата', title:'Оформление заказа', cap:'Оплата: карта, быстрая оплата или частями. При успехе — активация заказа.'},
+    {stage:'Оплата', title:'Авторизация', cap:'Вход по email/телефону или через Яндекс ID.'},
+    {stage:'Оплата', title:'Оплата прошла', cap:'Оплата прошла. Следующий шаг — записаться на сдачу крови.', fork:'развилка: заполнить самому или через консьержа'},
+    {stage:'Сдача крови', title:'Заявка на сдачу крови', cap:'Форма на сайте: лаборатория, филиал, дата визита.'},
+    {stage:'Сдача крови', title:'Запись через консьержа', cap:'Альтернатива форме: консьерж партнёра собирает данные и оформляет заявку сам.', fork:'альтернативный флоу — без формы на сайте', alt:true},
+    {stage:'Сдача крови', title:'Заявка создана', cap:'Заявка создана, подтверждение придёт по СМС и в кабинете.'},
+    {stage:'Личный кабинет', title:'Ожидает подтверждения', cap:'В кабинете: заявка ожидает подтверждения лаборатории.'},
+    {stage:'Личный кабинет', title:'Подтверждено и рекомендации', cap:'Забор крови подтверждён + рекомендации по подготовке.'},
+    {stage:'Результаты', title:'Оценка лаборатории', cap:'После сдачи — шторка с оценкой лаборатории (можно пропустить).'},
+    {stage:'Результаты', title:'Результаты и показатели', cap:'Результаты готовы: скачать PDF и предпросмотр показателей.'},
+    {stage:'Результаты', title:'Чекапы и прогресс', cap:'Показатели по чекапу со шкалами. Нажмите на карточку — детали.'},
+    {stage:'Результаты', title:'Показатель: значение сейчас', cap:'Крупно: значение сейчас, функция в организме, отклонения.'},
+    {stage:'Результаты', title:'Скрыть оптимальные', cap:'Фильтр «скрыть оптимальные» — только отклонения.'},
+    {stage:'Консультация', title:'Предложение к врачу', cap:'В кабинете: предложение записаться к врачу по результатам.'},
+    {stage:'Консультация', title:'Запись к врачу', cap:'Выбор даты, времени и формата консультации.'},
+    {stage:'Консультация', title:'Запись создана', cap:'Запись к врачу создана. Врач свяжется в назначенное время.'},
+    {stage:'Консультация', title:'Консультация назначена', cap:'Карточка консультации в кабинете: «В процессе». Финал флоу.'}
   ];
 
-  var STAGE_COLOR = {
-    'Консьерж':'#1098D4', 'Оплата':'#05131A', 'Сдача крови':'#63BCE3',
-    'Личный кабинет':'#1098D4', 'Результаты':'#27AE60', 'Консультация':'#F5A623'
-  };
+  var STAGE_COLOR = {'Консьерж':'#1098D4','Оплата':'#05131A','Сдача крови':'#63BCE3','Личный кабинет':'#1098D4','Результаты':'#27AE60','Консультация':'#F5A623'};
 
   var i = 0;
   var track = document.getElementById('track');
   var stepsNav = document.getElementById('steps');
   var stepEls = [];
 
-  // build the left step list, grouped by stage
   (function buildSteps(){
     var lastStage = null;
     SCREENS.forEach(function(m, idx){
       if (m.stage !== lastStage){
         var g = document.createElement('div');
         g.className = 'grp';
-        g.innerHTML = '<span class="gd" style="background:' + (STAGE_COLOR[m.stage] || '#1098D4') + '"></span>' + m.stage;
+        g.innerHTML = '<span class="gd" style="background:' + (STAGE_COLOR[m.stage]||'#1098D4') + '"></span>' + m.stage;
         stepsNav.appendChild(g);
         lastStage = m.stage;
       }
       var b = document.createElement('button');
-      b.className = 'step';
-      b.innerHTML = '<span class="n">' + (idx + 1) + '</span><span class="stx">' + m.title +
-        (m.fork ? '<span class="fk">' + m.fork + '</span>' : '') + '</span>';
+      b.className = 'step' + (m.alt ? ' alt' : '');
+      b.innerHTML = '<span class="n">' + (idx+1) + '</span><span class="stx">' + m.title + (m.fork ? '<span class="fk">' + m.fork + '</span>' : '') + '</span>';
       b.addEventListener('click', function(){ go(idx); });
       stepsNav.appendChild(b);
       stepEls.push(b);
@@ -898,7 +799,7 @@
     var scr = document.getElementById('scr-pd');
     scr.querySelector('#pd-now').classList.toggle('on', n === 0);
     scr.querySelector('#pd-dyn').classList.toggle('on', n === 1);
-    var tabs = scr.querySelectorAll('.pd-tabs span');
+    var tabs = scr.querySelectorAll('.seg span');
     tabs[0].classList.toggle('on', n === 0);
     tabs[1].classList.toggle('on', n === 1);
   }
@@ -906,9 +807,8 @@
 
   function render(){
     track.style.transform = 'translateX(' + (-i * 100) + '%)';
-    var m = SCREENS[i];
     document.getElementById('scrNum').textContent = (i + 1);
-    document.getElementById('caption').textContent = m.cap;
+    document.getElementById('caption').textContent = SCREENS[i].cap;
     document.getElementById('btnPrev').disabled = (i === 0);
     document.getElementById('btnNext').disabled = (i === SCREENS.length - 1);
     for (var k = 0; k < stepEls.length; k++){
@@ -923,12 +823,8 @@
     var instant = Math.abs(target - i) > 1;
     i = target;
     resetStages();
-    if (instant){
-      track.style.transition = 'none';
-      render();
-      void track.offsetWidth;
-      track.style.transition = '';
-    } else { render(); }
+    if (instant){ track.style.transition = 'none'; render(); void track.offsetWidth; track.style.transition = ''; }
+    else { render(); }
   }
   function next(){ if (i < SCREENS.length - 1) go(i + 1); }
   function prev(){ if (i > 0) go(i - 1); }
