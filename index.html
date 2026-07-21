@@ -283,22 +283,24 @@
   .explain{width:100%;max-width:900px;margin-top:34px;background:#fff;border:1px solid var(--line);border-radius:20px;padding:22px 24px;box-shadow:0 6px 22px rgba(5,19,26,.05)}
   .explain h2{font-size:16px;font-weight:600;margin-bottom:5px}
   .explain .exsub{font-size:12px;color:var(--muted);line-height:1.5;margin-bottom:20px}
-  .flow{margin-bottom:20px}
-  .flow:last-child{margin-bottom:0}
-  .flow-title{display:inline-flex;align-items:center;gap:8px;font-size:12.5px;font-weight:700;margin-bottom:11px}
+  .exgrid{display:flex;gap:26px;flex-wrap:wrap}
+  .excol{flex:1 1 370px;min-width:280px}
+  .flow-title{display:inline-flex;align-items:center;gap:8px;font-size:12.5px;font-weight:700;margin-bottom:13px}
   .flow-title .fd{width:9px;height:9px;border-radius:50%;flex:0 0 9px}
-  .flow-row{display:flex;align-items:stretch;flex-wrap:wrap;gap:7px}
-  .fbox{flex:1 1 140px;min-width:130px;background:#F5FAFD;border:1px solid #e4eef4;border-radius:12px;padding:10px 12px;font-size:11px;line-height:1.35;display:flex;align-items:center;gap:8px}
-  .fbox .fn{flex:0 0 18px;width:18px;height:18px;border-radius:50%;background:#fff;color:var(--blue);font-size:9.5px;font-weight:700;display:flex;align-items:center;justify-content:center;border:1px solid #d7e6ee}
-  .fbox.accent{background:var(--bg);border-color:#cfe6f2;font-weight:600}
-  .fbox.who{background:#EEF6FB;border-color:#d7e6ee;font-weight:600}
-  .farr{display:flex;align-items:center;color:var(--blue);flex:0 0 auto;font-size:15px}
-  .farr svg{width:17px;height:17px}
-  .fbranch{flex:2 1 260px;display:flex;flex-direction:column;gap:7px;min-width:220px}
-  .fvar{display:flex;align-items:stretch;gap:7px}
-  .fvtag{flex:0 0 62px;display:flex;align-items:center;justify-content:center;font-size:9.5px;font-weight:700;color:#fff;border-radius:9px;padding:2px 4px;text-align:center;line-height:1.2}
-  .fvtag.a{background:var(--blue)} .fvtag.b{background:#7a8b94}
-  .explain .exnote{font-size:11px;color:var(--muted-l);margin-top:16px;line-height:1.5;border-top:1px solid #eef3f6;padding-top:14px}
+  .vstep{display:flex;gap:11px;position:relative;padding-bottom:15px}
+  .vstep:last-child{padding-bottom:0}
+  .vstep::before{content:"";position:absolute;left:10.5px;top:23px;bottom:0;width:1.5px;background:#e0ebf0}
+  .vstep:last-child::before{display:none}
+  .vstep .vn{flex:0 0 22px;width:22px;height:22px;border-radius:50%;background:#eef4f7;color:var(--blue);font-size:10px;font-weight:700;display:flex;align-items:center;justify-content:center;z-index:2}
+  .vstep.fin .vn{background:var(--green);color:#fff}
+  .vstep .vt{flex:1;font-size:11.5px;line-height:1.4;padding-top:2px}
+  .vstep .vt b{font-weight:600}
+  .vbranch{margin-top:8px;display:flex;flex-direction:column;gap:6px}
+  .vopt{display:flex;gap:8px;background:#F5FAFD;border:1px solid #e4eef4;border-radius:10px;padding:8px 10px;font-size:10.5px;line-height:1.35}
+  .vopt .vtag{flex:0 0 auto;font-size:9px;font-weight:700;color:#fff;border-radius:6px;padding:2px 7px;height:fit-content;white-space:nowrap}
+  .vopt .vtag.a{background:var(--blue)} .vopt .vtag.b{background:#7a8b94}
+  .explain .exnote{font-size:11px;color:var(--muted-l);margin-top:18px;line-height:1.55;border-top:1px solid #eef3f6;padding-top:14px}
+  .explain .exnote b{color:var(--muted);font-weight:600}
 
   @media (max-width:980px){
     .wrap{flex-direction:column;gap:18px}
@@ -333,8 +335,8 @@
 <div class="wrap">
 <aside class="side">
   <div class="intro">
-    <h1>Путь клиента по UJM</h1>
-    <p>Кликабельный прототип мобильного флоу чекапа: от чата с консьержем до результатов и записи к врачу. Выберите шаг слева.</p>
+    <h1>Путь клиента</h1>
+    <p>Экраны кликабельны — нажимайте на кнопки, шаги слева или стрелки.</p>
   </div>
   <nav class="steps" id="steps"></nav>
 </aside>
@@ -768,34 +770,39 @@
 
 <section class="explain">
   <h2>Как проходит запись через консьержа</h2>
-  <p class="exsub">Альтернатива форме на сайте: клиент всё делает в чате, а офисы и слоты подбираем мы. Схема для понимания коллегам.</p>
+  <p class="exsub">Альтернатива форме на сайте: клиент всё делает в чате с консьержем, а офисы и слоты подбираем мы.</p>
 
-  <div class="flow">
-    <div class="flow-title"><span class="fd" style="background:#63BCE3"></span>Сдача крови</div>
-    <div class="flow-row">
-      <div class="fbox who"><span class="fn">1</span>Клиент пишет консьержу партнёра</div>
-      <span class="farr"><svg><use href="#i-arrow"/></svg></span>
-      <div class="fbox"><span class="fn">2</span>Консьерж по нашей ссылке смотрит доступные медофисы</div>
-      <span class="farr"><svg><use href="#i-arrow"/></svg></span>
-      <div class="fbox"><span class="fn">3</span>Консьерж пишет нашему клиентскому менеджеру: кто, куда, когда, по какому чекапу</div>
-      <span class="farr"><svg><use href="#i-arrow"/></svg></span>
-      <div class="fbox accent"><span class="fn">4</span>Менеджер оформляет заявку, клиент получает подтверждение</div>
+  <div class="exgrid">
+    <div class="excol">
+      <div class="flow-title"><span class="fd" style="background:#63BCE3"></span>Сдача крови</div>
+      <div class="vstep"><span class="vn">1</span><div class="vt">Клиент пишет консьержу партнёра, что хочет сдать кровь</div></div>
+      <div class="vstep"><span class="vn">2</span><div class="vt">Консьерж определяет лабораторию:
+        <div class="vbranch">
+          <div class="vopt"><span class="vtag a">Через ссылку</span><span>По нашей ссылке выбирает ближайшую лабораторию и передаёт менеджеру её адрес</span></div>
+          <div class="vopt"><span class="vtag b">Напрямую</span><span>Передаёт менеджеру ФИО и адрес клиента — менеджер сам подбирает ближайшую лабораторию</span></div>
+        </div>
+      </div></div>
+      <div class="vstep"><span class="vn">3</span><div class="vt">Менеджер оформляет заявку на сдачу крови</div></div>
+      <div class="vstep"><span class="vn">4</span><div class="vt">Менеджер передаёт подтверждение записи консьержу</div></div>
+      <div class="vstep fin"><span class="vn">5</span><div class="vt"><b>Консьерж подтверждает запись клиенту</b></div></div>
+    </div>
+
+    <div class="excol">
+      <div class="flow-title"><span class="fd" style="background:#F5A623"></span>Консультация врача</div>
+      <div class="vstep"><span class="vn">1</span><div class="vt">Клиент пишет консьержу партнёра, что хочет записаться к врачу</div></div>
+      <div class="vstep"><span class="vn">2</span><div class="vt">Консьерж определяет слот:
+        <div class="vbranch">
+          <div class="vopt"><span class="vtag a">Через ссылку</span><span>По нашей ссылке выбирает свободный слот и передаёт его менеджеру</span></div>
+          <div class="vopt"><span class="vtag b">Напрямую</span><span>Передаёт менеджеру ФИО клиента и удобное время — менеджер подбирает свободный слот</span></div>
+        </div>
+      </div></div>
+      <div class="vstep"><span class="vn">3</span><div class="vt">Менеджер записывает клиента на консультацию</div></div>
+      <div class="vstep"><span class="vn">4</span><div class="vt">Менеджер передаёт подтверждение записи консьержу</div></div>
+      <div class="vstep fin"><span class="vn">5</span><div class="vt"><b>Консьерж подтверждает запись клиенту</b></div></div>
     </div>
   </div>
 
-  <div class="flow">
-    <div class="flow-title"><span class="fd" style="background:#F5A623"></span>Консультация врача</div>
-    <div class="flow-row">
-      <div class="fbox who" style="flex:0 1 160px"><span class="fn">1</span>Клиент хочет записаться к врачу</div>
-      <span class="farr"><svg><use href="#i-arrow"/></svg></span>
-      <div class="fbranch">
-        <div class="fvar"><span class="fvtag a">Вариант&nbsp;1</span><div class="fbox">По нашей ссылке видны все свободные слоты — запись напрямую</div></div>
-        <div class="fvar"><span class="fvtag b">Вариант&nbsp;2</span><div class="fbox">Консьерж пишет менеджеру (кто, куда, когда) → менеджер записывает → передаёт инфо консьержу → консьерж передаёт клиенту</div></div>
-      </div>
-    </div>
-  </div>
-
-  <p class="exnote">В обоих случаях клиент общается только с консьержем партнёра. Мы отдаём консьержу либо ссылку (медофисы или слоты видны сразу), либо принимаем заявку через нашего клиентского менеджера и возвращаем результат в чат.</p>
+  <p class="exnote"><b>Менеджер</b> — сотрудник нашего клиентского сервиса. Клиент на всём пути общается только с консьержем партнёра: мы либо даём консьержу ссылку (лаборатории или слоты видны сразу), либо принимаем данные через нашего менеджера и возвращаем подтверждение консьержу.</p>
 </section>
 
 <script>
